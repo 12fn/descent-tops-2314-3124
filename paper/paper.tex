@@ -33,7 +33,7 @@
 \emergencystretch=2em
 \begin{abstract}
 We prove that for every $n$ and all sets $S$ and $R$, the permutations of length $n$ that avoid $2314$, have descent-top set $S$ and have right-to-left maximum value set $R$ are as many as those that avoid $3124$ and have the same $S$ and $R$.
-This gives the equal distribution of descent-top sets for the pair $2314$, $3124$ and, by a short symmetry argument, for the pair $2431$, $3241$. These are the two missing cases of Conjecture 11 of Alexander Burstein, which classifies the patterns of length four by descent-top sets. Together with results of Zhou, Zang and Yan, of Dong, Liu and Zhao, and of Zhang and Zhao the whole conjecture follows. Some of these results are unrefereed preprints, and we did not check their proofs.
+This gives the equal distribution of descent-top sets for the pair $2314$, $3124$ and, by a short symmetry argument, for the pair $2431$, $3241$. These are the two cases of Conjecture 11 of Alexander Burstein for which we found no earlier proof. The conjecture classifies the patterns of length four by descent-top sets. Together with results of Zhou, Zang and Yan, of Dong, Liu and Zhao, and of Zhang and Zhao the whole conjecture follows. Some of these results are in unrefereed preprints, and the article of Zhou, Zang and Yan we know only from restatements by others. We did not check the proofs.
 In the same way, with theorems of Bloom, of Yan, Ge and Zhang, and of Hroskopf, we obtain the classification by the number of descents that Oleksandr Hroskopf conjectured.
 The proof reads a permutation from its largest value down, turns the two classes into fillings of Ferrers shapes, and compares the fillings by two linear changes of variables on words in two noncommuting letters. It gives no explicit bijection. The equality fails if the positions of the right-to-left maxima are recorded as well, and it fails on some non-square Ferrers boards.
 \end{abstract}
@@ -60,7 +60,7 @@ The joint statement gives a second pair of patterns. A \emph{right-to-left minim
 Let $n\ge0$ and $S',R'\subseteq[n]$. Equally many permutations of length $n$ with descent-top set $S'$ and right-to-left minimum value set $R'$ avoid $3241$ and avoid $2431$. In particular, $3241$ and $2431$ have the same distribution of descent-top sets for every length.
 \end{corollary}
 \begin{proof}
-Let $n\ge1$. Call $\pi_i$ with $i<n$ and $\pi_i<\pi_{i+1}$ an \emph{ascent bottom}. Every value of $\pi$ except the last entry is either a descent top or an ascent bottom. The last entry is the smallest right-to-left maximum. So if $\pi$ has descent-top set $S$ and right-to-left maximum value set $R$, its set of ascent bottoms is
+For $n=0$ both numbers are one, since the empty permutation avoids both patterns and $S'=R'=\emptyset$. Let $n\ge1$. Call $\pi_i$ with $i<n$ and $\pi_i<\pi_{i+1}$ an \emph{ascent bottom}. Every value of $\pi$ except the last entry is either a descent top or an ascent bottom. The last entry is the smallest right-to-left maximum. So if $\pi$ has descent-top set $S$ and right-to-left maximum value set $R$, its set of ascent bottoms is
 \begin{equation}\label{asc}
  [n]\setminus(S\cup\{\min R\}) .
 \end{equation}
@@ -69,7 +69,7 @@ For a given $R$ this determines $S$, since $\min R\notin S$. By Theorem~\ref{mai
 Now replace each value $v$ by $n+1-v$. This turns ascent bottoms into descent tops and right-to-left maxima into right-to-left minima, and it turns the patterns $2314$ and $3124$ into $3241$ and $2431$.
 \end{proof}
 
-Call two patterns \emph{Destop-equivalent} if for every $n$ and $S$ equally many permutations of length $n$ with descent-top set $S$ avoid each of them, and \emph{$\des$-equivalent} if the same holds for the number of descents.
+Call two patterns \emph{Destop-equivalent} if for every $n$ and $S$ equally many permutations of length $n$ with descent-top set $S$ avoid each of them, and \emph{$\des$-equivalent} if the same holds for the number of descents. Such refinements of Wilf-equivalence by a statistic were studied by Dokos, Dwyer, Johnson, Sagan and Selsor \cite{DDJSS}.
 
 \begin{corollary}[Burstein's Conjecture 11, given the results in Table~\ref{tab:tops}]\label{burstein}
 The Destop-equivalence classes of the $24$ patterns of length four with more than one element are
@@ -87,7 +87,7 @@ The $\des$-equivalence classes of the $24$ patterns of length four are
 \end{gather*}
 \end{corollary}
 
-Theorem~\ref{main} and Corollaries \ref{tops} and \ref{second} are proved here in full. The proof of the theorem takes up Sections \ref{sec:slots}--\ref{sec:psi}. Corollaries \ref{burstein} and \ref{classes} also depend on theorems of other authors. Some of these are in preprints that have not been refereed, and we did not check their proofs. Section~\ref{sec:class} lists each of them with its status. Section~\ref{sec:limits} shows two ways in which Theorem~\ref{main} cannot be extended.
+Theorem~\ref{main} and Corollaries \ref{tops} and \ref{second} are proved here in full. The proof of the theorem takes up Sections \ref{sec:slots}--\ref{sec:psi}. Corollaries \ref{burstein} and \ref{classes} also depend on theorems of other authors. Some of these are in preprints that have not been refereed. Others are in an article of Zhou, Zang and Yan \cite{ZZY} that was not accessible to us, and we rely on their restatement by Burstein. We did not check the proofs. Section~\ref{sec:class} lists each source with its status. Section~\ref{sec:limits} shows two ways in which Theorem~\ref{main} cannot be extended.
 
 \section{The idea, and one small example}\label{sec:idea}
 Read the values of $\pi$ from $n$ down to $1$. For each value write $\Rl$ if it is a right-to-left maximum, $\D$ if it is another descent top, and $\A$ if it is neither. This word of $n$ letters determines $S$ and $R$. So the task is to count, for each such word, the avoiders of either pattern that have it.
@@ -99,7 +99,7 @@ While we read, the values not yet read lie in gaps between the values already re
 where $\Id$ does nothing and $\B$ creates a right-to-left maximum with a nonempty gap in front of it. So it is enough to compare the counts for words in $\A$ and $\B$.
 
 For such a word the permutations are simple. They consist of increasing blocks, each followed by a right-to-left maximum, and they correspond to fillings of a Ferrers shape with a single $1$ in each column and at least one $1$ in each row. Avoiding $2314$ means that the fillings avoid the words $312$ and $211$. Avoiding $3124$ means that they avoid $231$ and $221$.
-We go from one family to the other through a third one, with the words $312$ and $212$. In each of the three families a filling can be built by a machine whose states are ordered forests, written as words in two letters $x$ and $y$. One step adds a row, and the other deletes a column. Deleting a column always strips the first letter of the word. Only the rule for adding a row depends on the family. We construct two linear maps $\Phi$ and $\Psi$ on linear combinations of words that commute with the
+We go from one family to the other through a third one, with the words $312$ and $212$. In each of the three families a filling can be built by a machine whose states are ordered forests. For counting it is enough to record each state by a word in two letters $x$ and $y$, which different forests may share. One step adds a row, and the other deletes a column. Deleting a column always strips the first letter of the word. Only the rule for adding a row depends on the family. We construct two linear maps $\Phi$ and $\Psi$ on linear combinations of words that commute with the
 deletion and carry one rule for adding rows into another. Hence the numbers of ways to go from the empty state to the empty state agree. The map $\Phi$ works only for the sum over all possible sizes of the added row. These sizes determine the positions of the right-to-left maxima, and Section~\ref{sec:limits} shows that this information has to be given up.
 
 \subsection*{Example} Let $n=4$, $S=\{3\}$ and $R=\{4\}$. The word is $\Rl\D\A\A$, and the permutations with these sets are $1324$, $2314$ and $3124$. Two of them avoid $2314$, and two avoid $3124$. The elimination, with the letters in the order of reading, is
@@ -473,7 +473,7 @@ It remains to compare the cases $(-)$ and $(*)$. This time the row sums can be f
 For every Ferrers shape $\lambda(u)$ and all positive row sums, equally many fillings avoid $\{231,221\}$ and avoid $\{312,212\}$.
 \end{proposition}
 
-This statement is contained in Theorem 12 of Guo, Krattenthaler and Zhang \cite{GKZ}, and the idea of using it here comes from their paper. We give a proof that does not depend on it, and that fits the operators above. It was found by the AI referee mentioned in Section~\ref{sec:check}.
+This statement is contained in Theorem 12 of Guo, Krattenthaler and Zhang \cite{GKZ}, and the idea of using it here comes from their paper. We give a proof that does not depend on it, and that fits the operators above. It was found by the first AI referee mentioned in Section~\ref{sec:check}.
 
 For $k\ge1$ let $M_{-,k}$ and $M_{*,k}$ be the parts of $M_-$ and $M_*$ that belong to $k$ new entries. They lengthen a word by exactly $k$ letters. Let
 \[
@@ -587,7 +587,7 @@ A \emph{descent bottom} is a value $\pi_{i+1}$ with $\pi_i>\pi_{i+1}$. In the re
 \[
  \{2134,3412\},\ \{2314,2413\},\ \{2143,4312\},\ \{1342,1423\},\ \{3142,3241,4132,4213\}.
 \]
-This version for descent bottoms is Burstein's Conjecture 12, so it follows under the same conditions. We confirmed the list by a direct count for $n\le9$.
+This version for descent bottoms is Conjecture 12 of \cite{Burstein}, where it is said to be equivalent to Conjecture 11. So it follows under the same conditions. We confirmed the list by a direct count for $n\le9$.
 \end{remark}
 
 \subsection*{The number of descents} The reverse-complement of a permutation has the same number of descents. Reversal changes the number of descents from $d$ to $n-1-d$ for $n\ge1$. Both operations map the avoiders of a pattern to the avoiders of the transformed pattern. So they map $\des$-equivalent patterns to $\des$-equivalent patterns, and each pattern is $\des$-equivalent to its reverse-complement. Table~\ref{tab:links} lists the other links. The choice of these links is Hroskopf's \cite[p.~28]{Hroskopf}.
@@ -618,13 +618,14 @@ It remains to see that the eight classes are different. Again we counted exactly
 
 \subsection*{Hroskopf's Theorem 10} The thesis proves by a bijection that $1432$ and $2143$ are $\des$-equivalent. Order the occurrences of both patterns in $\pi$ by their four values, sorted increasingly and compared lexicographically. Let $\mathcal C$ be the set of permutations in which each occurrence of $2143$ is above each occurrence of $1432$. One step $\varphi$ takes the lowest occurrence of $2143$ and rearranges its four values, on the same positions, into the pattern $1432$. The opposite step $\psi$ takes the highest occurrence of $1432$ and makes it $2143$.
 
-The proof in the thesis is a long case analysis. Martin Klazar's report on the thesis \cite{Klazar} asks about one sentence on p.~23. There $(i,j,k,p)$ are the positions of the highest $1432$, with values $a<b<c<d$, and another occurrence at $(i',j',k',p')$ with smallest values $a'<b'$ is considered. In the subcase in question $a<a'<b'<b$ and $j<i'<k<p<p'$. The thesis states that $(j,k,p,p')$ is then an occurrence of $1432$. As printed this is wrong, as Klazar noticed: these positions carry $d,c,b,b'$, which is the pattern $4321$.
-The conclusion can be repaired. The positions $(i',k,p,p')$ carry $a',c,b,b'$. This is an occurrence of $1432$ with smallest value $a'>a$, so it is above the highest one, a contradiction. The theorem stands. We also checked it in a second way, which does not use the case analysis.
+The proof in the thesis is a long case analysis. Martin Klazar's report on the thesis \cite{Klazar} asks about one sentence on p.~23. There $(i,j,k,p)$ are the positions of the highest $1432$ in $\pi$, with values $a<b<c<d$. The thesis supposes that $\psi(\pi)$ has a higher occurrence of $1432$, at $(i',j',k',p')$ and with smallest values $a'<b'$, and looks for a higher one in $\pi$ itself. In the subcase in question $a<a'<b'<b$ and $j<i'<k<p<p'$, so $\pi$ has the values $a'$ and $b'$ at $i'$ and $p'$, too. The thesis states that $(j,k,p,p')$ is then an occurrence of $1432$ in $\pi$. Klazar remarks that it seems to be one of $4321$, and this is so: these positions carry $d,c,b,b'$.
+The slip is confined to this sentence, and a small change repairs it. In $\pi$ the positions $(i',k,p,p')$ carry $a',c,b,b'$. This is an occurrence of $1432$ with smallest value $a'>a$, so it is above the highest one, which is the contradiction that the thesis needs. The rest of the argument is not affected. We also checked the theorem in a second way, which does not use the case analysis.
 
 \begin{proposition}[computer-assisted check of {\cite[Theorem 10]{Hroskopf}}]\label{thm10}
 For all $n$ and $d$, equally many permutations of length $n$ with $d$ descents avoid $1432$ and avoid $2143$.
 \end{proposition}
 \begin{proof}
+The bijection is the one of the thesis. Only the way of checking its properties is different.
 Let $\pi\in\mathcal C$ contain $2143$, let $t$ be the sorted value tuple of its lowest occurrence, let $j$ be the second of the four positions, and let $\rho=\varphi(\pi)$. We claim:
 \begin{enumerate}
 \item[(i)] $\rho\in\mathcal C$, and the new occurrence of $1432$ is the highest one in $\rho$;
@@ -643,7 +644,9 @@ The proofs of Theorem~\ref{main} and of Corollaries \ref{tops} and \ref{second} 
 An independent AI referee checked the notes from which this paper was written. It derived every step of the proof of Theorem~\ref{main} and of the deduction of Corollary~\ref{classes} again, and tested the steps with its own programs, written before it opened ours. It found no error. It asked for the changes that are made here: a proof of Proposition~\ref{gkz} in place of a citation, the words ``of length $n$'' in Theorem~\ref{main}, the examples in Section~\ref{sec:limits}, Lemma~\ref{scan} as a separate lemma, and clearer wording in Sections \ref{sec:slots} and \ref{sec:class}. It has not read the present text. Corollaries \ref{second} and \ref{burstein} and Remark~\ref{bottoms} were
 added after its report.
 
-The programs are in the repository. They are no part of the proof of Theorem~\ref{main}. The referee's programs gave the following results.
+A second AI referee, which did not see the first report, read a draft of this text, including the parts just named. It derived all proofs again and tested them with its own programs, among them Theorem~\ref{main}, Corollary~\ref{second} with both sets, the partitions in Corollaries \ref{burstein} and \ref{classes} and the list in Remark~\ref{bottoms} for $n\le10$, and both figures. It found no mathematical error and asked for changes of wording and credit, which we made. Neither referee checked the proofs in the cited papers.
+
+The programs are in the repository. They are no part of the proof of Theorem~\ref{main}. The first referee's programs gave the following results.
 \begin{itemize}
 \item Theorem~\ref{main} for all $n\le13$, for each pair $(S,R)$ separately. For $n=13$ there are $144\,640\,291$ avoiders of each pattern.
 \item The rules for slots: agreement with direct counting for all codes of length at most $9$, and Proposition~\ref{slotid} on all states that can be reached in $12$ steps ($46\,369$ states for $2314$ and $16\,212$ for $3124$).
@@ -651,15 +654,15 @@ The programs are in the repository. They are no part of the proof of Theorem~\re
 \item The operator identities of Sections \ref{sec:phi} and \ref{sec:psi} on all $256$ words of length at most $8$ in $\W$, up to length $11$ of the output, and equal values of \eqref{count} in the three cases for all $u$ of length at most $20$.
 \item The boards of Section~\ref{sec:limits}, the partition in Corollary~\ref{classes} for $n\le8$, statements (i) and (ii) of Proposition~\ref{thm10} for $n\le8$, and the equalities of Bloom and of Yan, Ge and Zhang for $n\le8$.
 \end{itemize}
-Our own programs compare Theorem~\ref{main} for $n\le8$ with the transfer rules, and they check Corollary~\ref{second} with both sets, formula \eqref{asc}, the partition in Corollary~\ref{burstein} and the list in Remark~\ref{bottoms} for $n\le9$, the finite parts of the proofs of Corollary~\ref{classes} and Proposition~\ref{thm10}, and all examples in this paper.
+Our own programs compare Theorem~\ref{main} for $n\le8$ with the transfer rules, and they check Corollary~\ref{second} with both sets, formula \eqref{asc}, the partition in Corollary~\ref{burstein} and the list in Remark~\ref{bottoms} for $n\le9$, the finite parts of the proofs of Corollary~\ref{classes} and Proposition~\ref{thm10}, the example of Section~\ref{sec:idea}, and the two examples of length five in Section~\ref{sec:limits}.
 
 \section{Earlier work and what the searches found}\label{sec:prior}
-\subsection*{The questions} Burstein \cite{Burstein} posed the classification by descent-top sets as Conjecture 11 and reports a check of it through length $10$. An earlier note \cite[Section 4.2]{Dagstuhl} states the problem, too. Hroskopf's thesis \cite{Hroskopf}, public since 22 December 2026, asks for the number of descents in its Conjecture 29 and reduces it to the pair $2314$, $3124$.
+\subsection*{The questions} Burstein \cite{Burstein} posed the classification by descent-top sets as Conjecture 11 and reports a check of it through length $10$. The paper also points out that the pairs $2431$, $3241$ and $2314$, $3124$ are related by complementing values, which turns descent tops into ascent bottoms \cite[Section~4]{Burstein}. Corollary~\ref{second} uses this relation. What makes it work here is that Theorem~\ref{main} controls the last entry as well. An earlier note \cite[Section 4.2]{Dagstuhl} states the problem, too. Hroskopf's thesis \cite{Hroskopf}, public since 22 December 2026, asks for the number of descents in its Conjecture 29 and reduces it to the pair $2314$, $3124$.
 
 \subsection*{Parts of Theorem~\ref{main} that follow from earlier work}
 \begin{itemize}
 \item \emph{Sets $S$ without the maximum.} If $n\notin S$, the last entry is $n$. Removing it turns the avoiders of $2314$ and $3124$ into those of $231$ and $312$ and does not change $S$. So Theorems 1 and 3 of \cite{Burstein} give Corollary~\ref{tops} for all these sets, and Theorem~\ref{main} for $R=\{n\}$.
-\item \emph{One descent.} For both patterns the number of avoiders with exactly one descent is $\binom n2+\binom n3$, by Theorem 3.3 of Gil and Tomasko \cite{GT}.
+\item \emph{One descent.} For both patterns the number of avoiders with exactly one descent is $\binom n2+\binom n3$, by Theorem 3.3 of Gil and Tomasko \cite{GT}. With the first item this also gives Corollary~\ref{tops} for $S=\{n\}$, by subtraction, and so for all sets $S$ with one element.
 \item \emph{Right-to-left maxima alone.} Without the descent tops, equality for each $R$ follows from the classical argument with Ferrers shapes. See Stankova and West \cite{SW}, and Theorems 1 and 3 of Baxter \cite{Baxter}.
 \end{itemize}
 
@@ -669,10 +672,10 @@ Guo, Krattenthaler and Zhang \cite{GKZ} are the source of the idea behind Propos
 
 A public web page \cite{Davis} disproves Burstein's Conjectures 16 and 17. It concerns descent tops on non-square Ferrers boards, separates $2314$ and $3124$ there, and excludes ordinary permutations from its conclusion. There is no conflict with Theorem~\ref{main}. Section~\ref{sec:limits} shows a failure of the same kind with our definitions.
 
-\subsection*{What was read} The proof notes and the referee used the text of Hroskopf's thesis and of the papers of Bloom and of Zhang and Zhao. For the notes, only the statements of Burstein's Conjecture 11, of Theorem 12 in \cite{GKZ} and of Theorem 1.3 in \cite{YGZ} were looked up, and the referee had none of these three papers. A separate AI session that searched for earlier work consulted the statements that we cite from \cite{Burstein}, \cite{Dagstuhl}, \cite{DLZ}, \cite{GT}, \cite{Baxter}, \cite{Castronuovo}, \cite{YZ} and \cite{Davis}. The referee saw none of these. The article
+\subsection*{What was read} The proof notes and the first referee used the text of Hroskopf's thesis and of the papers of Bloom and of Zhang and Zhao. The second referee looked up the cited passages in these three texts and in Klazar's report, and had none of the other papers. For the notes, only the statements of Burstein's Conjecture 11, of Theorem 12 in \cite{GKZ} and of Theorem 1.3 in \cite{YGZ} were looked up, and the first referee had none of these three papers. A separate AI session that searched for earlier work consulted the statements that we cite from \cite{Burstein}, \cite{Dagstuhl}, \cite{DLZ}, \cite{GT}, \cite{Baxter}, \cite{Castronuovo}, \cite{YZ} and \cite{Davis}. Neither referee saw any of these. When the text was finished, Conjectures 11 and 12, Theorem 18 and Corollary 19 were compared once more with version 6 of \cite{Burstein} on arXiv. The article
 \cite{ZZY} was not accessible to any of us, and we know its results only through \cite{Burstein} and \cite{ZZ}. We cite \cite{SW} through \cite{Hroskopf} and that search. We did not check the proofs in any cited paper, except as described in Section~\ref{sec:class} for Hroskopf's Theorem 10.
 
-\subsection*{Searches} Three searches on 22 December 2026, one for the notes and two by separate AI sessions, covered arXiv, DataCite, Zenodo, zbMATH Open, OEIS, Semantic Scholar, and public lists of open problems and of AI-assisted results. They found no proof of Theorem~\ref{main}, of either statement in Corollary~\ref{tops} for all $n$ and all $S$ or $d$, or of the link between $2431$ and the other patterns of its class in Corollary~\ref{burstein}. This is the reason why we speak of missing cases in the abstract. The searches have limits. Queries for citing works were rate-limited, and work that is not indexed, or that mentions the subject only inside the text, can be missed. That nothing was found does not prove priority.
+\subsection*{Searches} Three searches on 22 December 2026, one for the notes and two by separate AI sessions, covered arXiv, DataCite, Zenodo, zbMATH Open, OEIS, Semantic Scholar, and public lists of open problems and of AI-assisted results. They found no proof of Theorem~\ref{main}, of either statement in Corollary~\ref{tops} for all $n$ and all $S$ or $d$, or of the link between $2431$ and the other patterns of its class in Corollary~\ref{burstein}. This is all that the abstract means by ``we found no earlier proof''. The searches have limits. Queries for citing works were rate-limited, and work that is not indexed, or that mentions the subject only inside the text, can be missed. That nothing was found does not prove priority.
 
 \section{What stays open}\label{sec:open}
 \begin{itemize}
@@ -688,11 +691,12 @@ A public web page \cite{Davis} disproves Burstein's Conjectures 16 and 17. It co
 \bibitem{Bloom} J. Bloom, \emph{A refinement of Wilf-equivalence for patterns of length 4}, J. Combin. Theory Ser. A \textbf{124} (2014), 166--177, arXiv:1305.6616.
 \bibitem{Burstein} A. Burstein, \emph{Distribution of sets of descent tops and descent bottoms on restricted permutations}, Discrete Math. Theor. Comput. Sci. \textbf{26}:1 (2025), Article 8, \href{https://doi.org/10.46298/dmtcs.12636}{doi:10.46298/dmtcs.12636}, arXiv:2306.08065.
 \bibitem{Castronuovo} N. Castronuovo, \emph{Joint statistics on vexillary involutions and des-Wilf classification of involutions avoiding a pattern of length four}, arXiv:2611.30791v2, 2026, Section 10.
-\bibitem{Dagstuhl} \emph{Dagstuhl Reports} \textbf{13}, issue 3 (2023), report on Seminar 23121, Section 4.2, \url{https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume13/issue03/23121/html/DagRep.13.3.49/DagRep.13.3.49.html}.
-\bibitem{Davis} Davis, web page with a counterexample to Conjectures 16 and 17 of \cite{Burstein}, \url{https://itsdavis.com/solved-conjectures/results/burstein-descent-top-shape-wilf/proof/}, consulted December 2026.
+\bibitem{Dagstuhl} D. Bevan, M. B\'ona, I. Mikl\'os (eds.), \emph{Pattern avoidance, statistical mechanics and computational complexity}, report on Dagstuhl Seminar 23121, Dagstuhl Reports \textbf{13}, issue 3 (2023), Section 4.2, \url{https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume13/issue03/23121/html/DagRep.13.3.49/DagRep.13.3.49.html}.
+\bibitem{Davis} \emph{Burstein's descent-top shape-Wilf conjecture: Proof}, page on the web site ``Solved conjectures'' (itsdavis.com), \url{https://itsdavis.com/solved-conjectures/results/burstein-descent-top-shape-wilf/proof/}, consulted December 2026.
+\bibitem{DDJSS} T. Dokos, T. Dwyer, B. P. Johnson, B. E. Sagan, K. Selsor, \emph{Permutation patterns and statistics}, Discrete Math. \textbf{312} (2012), 2760--2775, arXiv:1109.4976.
 \bibitem{DLZ} Y. Dong, L. L. Liu, T. Zhao, \emph{Descent tops and pinnacles on 2143- and 3421-avoiding permutations}, arXiv:2610.01077, 2026.
-\bibitem{GT} J. B. Gil, J. A. Tomasko, \emph{Restricted Grassmannian permutations}, arXiv:2112.03338v2.
-\bibitem{GKZ} T. Guo, C. Krattenthaler, Y. Zhang, \emph{On (shape-)Wilf-equivalence for words}, Adv. in Appl. Math. (2018), \href{https://doi.org/10.1016/j.aam.2018.05.006}{doi:10.1016/j.aam.2018.05.006}, arXiv:1802.09856.
+\bibitem{GT} J. B. Gil, J. A. Tomasko, \emph{Restricted Grassmannian permutations}, Enumer. Comb. Appl. \textbf{2} (2022), no.~4, Paper S4PP6, arXiv:2112.03338v2.
+\bibitem{GKZ} T. Guo, C. Krattenthaler, Y. Zhang, \emph{On (shape-)Wilf-equivalence for words}, Adv. in Appl. Math. \textbf{100} (2018), 87--100, \href{https://doi.org/10.1016/j.aam.2018.05.006}{doi:10.1016/j.aam.2018.05.006}, arXiv:1802.09856.
 \bibitem{Hroskopf} O. Hroskopf, \emph{Hereditary permutation classes with equidistributed statistics}, Bachelor's thesis, Charles University, Prague, 2026, \url{https://hdl.handle.net/20.500.11956/213336}.
 \bibitem{Klazar} M. Klazar, \emph{Opponent's report on} \cite{Hroskopf}, 1 September 2026, published with the thesis.
 \bibitem{SW} Z. Stankova, J. West, \emph{A new class of Wilf-equivalent permutations}, J. Algebraic Combin. \textbf{15} (2002), 271--290.

@@ -9,11 +9,11 @@ Write the numbers 1 to n in some order. Two things can be read off.
 
 **The theorem: 2314 and 3124 are indistinguishable by descent tops.** Choose any length and any set of numbers. Exactly as many orders of that length with this set of descent tops avoid 2314 as avoid 3124. This stays true if we also fix the set of *right-to-left maxima*, the numbers that are larger than everything to their right.
 
-The joint statement supplies the two missing cases of a conjecture of Alexander Burstein, which sorts the 24 patterns of length four by descent tops (Conjecture 11). It also supplies the last link for a conjecture of Oleksandr Hroskopf, which sorts them by the number of descents (Conjecture 29).
+The joint statement gives two cases of a conjecture of Alexander Burstein, which sorts the 24 patterns of length four by descent tops (Conjecture 11). We found no earlier proof of these two cases. The theorem also gives the link that Oleksandr Hroskopf's thesis leaves open in its conjecture on the number of descents (Conjecture 29).
 
 - **What is proved here:** the theorem for 2314 and 3124, and the same equality of descent-top sets for 2431 and 3241. Both proofs are by hand and complete.
-- **What depends on others:** the two full conjectures. They also need published theorems and, for Burstein's, preprints from October 2026 that have not been refereed. We did not check those proofs. The tables below list every ingredient.
-- **Status:** an independent AI referee checked the proof notes step by step, with its own programs, and found no error. It has not read this paper, and the step to 2431 and 3241 was added after its report. Not checked in Lean, not peer reviewed. No human expert has reviewed it.
+- **What depends on others:** the two full conjectures. They also need published theorems and, for Burstein's, preprints from October 2026 that have not been refereed. One article (Zhou, Zang and Yan) we could not read, and we rely on Burstein's restatement of it. We did not check those proofs. The tables below list every ingredient.
+- **Status:** one AI referee checked the proof notes step by step, with its own programs, and found no error. A second AI referee read a draft of this paper, including the step to 2431 and 3241, with its own programs up to length 10. It found no mathematical error and asked for changes of wording and credit, which we made. Not checked in Lean, not peer reviewed. No human expert has reviewed it.
 
 ## The results
 
@@ -43,7 +43,7 @@ The joint statement supplies the two missing cases of a conjecture of Alexander 
 | 1432, 2143 | Hroskopf, Theorem 10 | thesis; separate computer-assisted check in the paper |
 | 2314, 3124 | this paper | proved here |
 
-Martin Klazar's report on the thesis asks about one sentence on p. 23. That sentence is wrong as printed, but a small change repairs it, and the theorem stands. The paper gives the details.
+Martin Klazar's report on the thesis asks about one sentence on p. 23. There is a small slip in that sentence. Naming a different position repairs it, and the rest of the argument is not affected. The paper gives the details.
 
 In both cases an exact count shows that the listed classes are different: lengths up to 8 suffice for descent-top sets, and lengths up to 7 for the number of descents.
 
@@ -60,7 +60,7 @@ Read a permutation from its largest number down. The numbers still to come lie i
 | [check/classes.cpp](check/classes.cpp) | The classes for descent tops and descent bottoms, and Corollary 3, up to length 9 |
 | [check/classification.py](check/classification.py) | The classes for the number of descents, and the finite check of Hroskopf's Theorem 10 |
 | [check/examples.py](check/examples.py) | The examples and small tables in the paper, and a second program for the descent-top classes up to length 8 |
-| [check/referee/](check/referee/) | The referee's own programs, described below |
+| [check/referee/](check/referee/) | The first referee's own programs, described below |
 | [check/run.sh](check/run.sh) | Runs everything and compares the output with the `.log` files |
 
 The referee's programs, each with its output in a `.log` file of the same name. Logs ending in `-all` are from the larger runs.
@@ -90,18 +90,18 @@ This needs Python 3.10 or later and a C++20 compiler, and no packages. The proof
 
 ## Credit and prior work
 
-- **The conjectures:** A. Burstein, [DMTCS 26:1 (2025), Article 8](https://doi.org/10.46298/dmtcs.12636), [arXiv:2306.08065](https://arxiv.org/abs/2306.08065), with a check up to length 10. The problem is also stated in a [Dagstuhl report](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume13/issue03/23121/html/DagRep.13.3.49/DagRep.13.3.49.html). O. Hroskopf, [thesis, Charles University, 2026](https://hdl.handle.net/20.500.11956/213336).
-- **Parts of the theorem that follow from earlier work:** all descent-top sets that omit the largest number (Burstein, Theorems 1 and 3), the case of exactly one descent (J. B. Gil and J. A. Tomasko, [arXiv:2112.03338](https://arxiv.org/abs/2112.03338)), and right-to-left maxima alone, without descents (Z. Stankova and J. West, [2002](https://doi.org/10.1023/A:1015016625432); A. M. Baxter, [arXiv:1201.4767](https://arxiv.org/abs/1201.4767)).
+- **The conjectures:** A. Burstein, [DMTCS 26:1 (2025), Article 8](https://doi.org/10.46298/dmtcs.12636), [arXiv:2306.08065](https://arxiv.org/abs/2306.08065), with a check up to length 10. The paper also points out that the pairs 2431, 3241 and 2314, 3124 are related by turning values upside down, which is the relation that Corollary 3 uses. The problem is also stated in a [Dagstuhl report](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume13/issue03/23121/html/DagRep.13.3.49/DagRep.13.3.49.html). O. Hroskopf, [thesis, Charles University, 2026](https://hdl.handle.net/20.500.11956/213336).
+- **Parts of the theorem that follow from earlier work:** all descent-top sets that omit the largest number (Burstein, Theorems 1 and 3), the case of exactly one descent (J. B. Gil and J. A. Tomasko, [arXiv:2112.03338](https://arxiv.org/abs/2112.03338)), and hence all sets with a single descent top, and right-to-left maxima alone, without descents (Z. Stankova and J. West, [2002](https://doi.org/10.1023/A:1015016625432); A. M. Baxter, [arXiv:1201.4767](https://arxiv.org/abs/1201.4767)).
 - **The other cases of the classifications:** R. D. P. Zhou, Y. Zang and S. H. F. Yan, [JCTA 204 (2024)](https://doi.org/10.1016/j.jcta.2024.105863). Y. Dong, L. L. Liu and T. Zhao, [arXiv:2610.01077](https://arxiv.org/abs/2610.01077). Z.-R. Zhang and H. Zhao, [arXiv:2610.30975](https://arxiv.org/abs/2610.30975). J. Bloom, [arXiv:1305.6616](https://arxiv.org/abs/1305.6616). S. H. F. Yan, H. Ge and Y. Zhang, [arXiv:1410.2933](https://arxiv.org/abs/1410.2933).
-- **One step of the proof** is contained in Theorem 12 of T. Guo, C. Krattenthaler and Y. Zhang, [arXiv:1802.09856](https://arxiv.org/abs/1802.09856). The idea comes from there. The paper gives its own proof, found by the AI referee.
+- **One step of the proof** is contained in Theorem 12 of T. Guo, C. Krattenthaler and Y. Zhang, [arXiv:1802.09856](https://arxiv.org/abs/1802.09856). The idea comes from there. The paper gives its own proof, found by the first AI referee.
 - **Close neighbours:** N. Castronuovo, [arXiv:2611.30791](https://arxiv.org/abs/2611.30791), has the same pair on involutions, where the equality is immediate. Z. Yang and F. Zhao, [arXiv:2612.10924](https://arxiv.org/abs/2612.10924), refine other equivalences.
 - **No conflict:** a [public disproof](https://itsdavis.com/solved-conjectures/results/burstein-descent-top-shape-wilf/proof/) of Burstein's Conjectures 16 and 17 concerns non-square boards. Our theorem is about ordinary permutations.
 
-**What the searches found.** Three searches on 22 December 2026, one for the proof notes and two by separate AI sessions, covered arXiv, DataCite, Zenodo, zbMATH Open, OEIS, Semantic Scholar, and public lists of open problems and AI-assisted results. They found no proof of the theorem, of its versions for descent-top sets or for the number of descents at all lengths, or of the link between 2431 and the rest of its class. This is why we speak of missing cases.
+**What the searches found.** Three searches on 22 December 2026, one for the proof notes and two by separate AI sessions, covered arXiv, DataCite, Zenodo, zbMATH Open, OEIS, Semantic Scholar, and public lists of open problems and AI-assisted results. They found no proof of the theorem, of its versions for descent-top sets or for the number of descents at all lengths, or of the link between 2431 and the rest of its class. This is all we mean when we say that we found no earlier proof.
 
 **The searches have limits.** Queries for citing works were rate-limited. Work that is not indexed, or that mentions the subject only inside the text, can be missed. That we found nothing does not prove priority. If you know of earlier work, please open an issue.
 
-**What was not read.** The article of Zhou, Zang and Yan was not accessible to us. Of several other papers only the cited statements were consulted. Section 11 of the paper says which. The referee had only the texts of Hroskopf, Bloom, and Zhang and Zhao.
+**What was not read.** The article of Zhou, Zang and Yan was not accessible to us. Of several other papers only the cited statements were consulted. Section 11 of the paper says which. The referees had only the texts of Hroskopf, Bloom, and Zhang and Zhao, and the second one also Klazar's report.
 
 ## What is still open
 
