@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Burstein (2025) and Hroskopf (2026) for the conjectures."
+title: "A joint equidistribution theorem for the patterns 2314 and 3124, and two cases of a conjecture of Burstein"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/descent-tops-2314-3124"
+repository-code: "https://github.com/12fn/descent-tops-2314-3124"
+license: Apache-2.0
+keywords:
+  - permutation patterns
+  - Wilf-equivalence
+  - descent tops
+  - right-to-left maxima
+references:
+  - type: article
+    authors:
+      - family-names: Burstein
+        given-names: Alexander
+    title: "Distribution of sets of descent tops and descent bottoms on restricted permutations"
+    journal: "Discrete Mathematics & Theoretical Computer Science"
+    year: 2025
+    doi: "10.46298/dmtcs.12636"
+  - type: thesis
+    authors:
+      - family-names: Hroskopf
+        given-names: Oleksandr
+    title: "Hereditary permutation classes with equidistributed statistics"
+    institution:
+      name: "Charles University"
+    year: 2026
+    url: "https://hdl.handle.net/20.500.11956/213336"

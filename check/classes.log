@@ -1,0 +1,27 @@
+descent tops, lengths up to 1: 1 classes, 0 singletons
+descent bottoms, lengths up to 1: 1 classes, 0 singletons
+n=1 joint: 3241 and 2431 equal, 2314 and 3124 equal
+descent tops, lengths up to 2: 1 classes, 0 singletons
+descent bottoms, lengths up to 2: 1 classes, 0 singletons
+n=2 joint: 3241 and 2431 equal, 2314 and 3124 equal
+descent tops, lengths up to 3: 1 classes, 0 singletons
+descent bottoms, lengths up to 3: 1 classes, 0 singletons
+n=3 joint: 3241 and 2431 equal, 2314 and 3124 equal
+descent tops, lengths up to 4: 8 classes, 4 singletons
+descent bottoms, lengths up to 4: 8 classes, 4 singletons
+n=4 joint: 3241 and 2431 equal, 2314 and 3124 equal
+descent tops, lengths up to 5: 8 classes, 4 singletons
+descent bottoms, lengths up to 5: 8 classes, 4 singletons
+n=5 joint: 3241 and 2431 equal, 2314 and 3124 equal
+descent tops, lengths up to 6: 13 classes, 7 singletons {1243 3412 4123} {1342 1423 2413} {1432 4231 4312} {2143 3421} {2314 3124} {2431 3142 3241 4132}
+descent bottoms, lengths up to 6: 13 classes, 7 singletons {1342 1423} {2134 2341 3412} {2143 4312} {2314 2413 3124} {3142 3241 4132 4213} {3214 3421 4231}
+n=6 joint: 3241 and 2431 equal, 2314 and 3124 equal
+descent tops, lengths up to 7: 15 classes, 9 singletons {1243 3412 4123} {1423 2413} {1432 4312} {2143 3421} {2314 3124} {2431 3142 3241 4132}
+descent bottoms, lengths up to 7: 15 classes, 9 singletons {1342 1423} {2134 2341 3412} {2143 4312} {2314 2413} {3142 3241 4132 4213} {3214 3421}
+n=7 joint: 3241 and 2431 equal, 2314 and 3124 equal
+descent tops, lengths up to 8: 17 classes, 12 singletons {1243 3412} {1423 2413} {2143 3421} {2314 3124} {2431 3142 3241 4132}
+descent bottoms, lengths up to 8: 17 classes, 12 singletons {1342 1423} {2134 3412} {2143 4312} {2314 2413} {3142 3241 4132 4213}
+n=8 joint: 3241 and 2431 equal, 2314 and 3124 equal
+descent tops, lengths up to 9: 17 classes, 12 singletons {1243 3412} {1423 2413} {2143 3421} {2314 3124} {2431 3142 3241 4132}
+descent bottoms, lengths up to 9: 17 classes, 12 singletons {1342 1423} {2134 3412} {2143 4312} {2314 2413} {3142 3241 4132 4213}
+n=9 joint: 3241 and 2431 equal, 2314 and 3124 equal

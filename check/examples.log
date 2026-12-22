@@ -1,0 +1,37 @@
+example: 1324 2314 3124 | avoid 2314: 1324 3124 | avoid 3124: 1324 2314
+expansion (2, 3, 1, 4) [(1, 'BAAA', 1), (-1, 'AA', 0), (-2, 'BAA', 1), (1, 'BBAAA', 5), (-1, 'BBAA', 2)] sum 2
+expansion (3, 1, 2, 4) [(1, 'BAAA', 1), (-1, 'AA', 0), (-2, 'BAA', 1), (1, 'BBAAA', 5), (-1, 'BBAA', 2)] sum 2
+filling 1 1 2 12534 avoids 2314 True avoids 3124 True | fillings: True True True
+filling 1 2 1 13524 avoids 2314 True avoids 3124 True | fillings: True True True
+filling 1 2 2 15234 avoids 2314 True avoids 3124 True | fillings: True True True
+filling 2 1 1 23514 avoids 2314 False avoids 3124 True | fillings: False True True
+filling 2 1 2 25134 avoids 2314 True avoids 3124 True | fillings: True True False
+filling 2 2 1 35124 avoids 2314 True avoids 3124 False | fillings: True False True
+n 1 tops, values, positions equal
+n 1 tops, positions equal
+n 1 positions equal
+n 2 tops, values, positions equal
+n 2 tops, positions equal
+n 2 positions equal
+n 3 tops, values, positions equal
+n 3 tops, positions equal
+n 3 positions equal
+n 4 tops, values, positions equal
+n 4 tops, positions equal
+n 4 positions equal
+n 5 tops, values, positions DIFFERENT at [(((3, 5), (4, 5), (2, 5)), 1, 2), (((3, 5), (4, 5), (3, 5)), 2, 1), (((5,), (4, 5), (2, 5)), 3, 2), (((5,), (4, 5), (3, 5)), 2, 3)]
+n 5 tops, positions DIFFERENT at [(((3, 5), (2, 5)), 1, 2), (((3, 5), (3, 5)), 2, 1), (((5,), (2, 5)), 4, 3), (((5,), (3, 5)), 5, 6)]
+n 5 positions equal
+(2, 3, 1, 4) tops {3,5}, maxima 5,4 at positions 2,5: 15324
+(2, 3, 1, 4) board 5,5,4,4,4, tops {3,5}: 6 15324 45132 45231 45312 51324 53124
+(3, 1, 2, 4) tops {3,5}, maxima 5,4 at positions 2,5: 15324 25314
+(3, 1, 2, 4) board 5,5,4,4,4, tops {3,5}: 7 15324 25314 45132 45231 45312 51324 52314
+descent-top sets through length 1 classes 1
+descent-top sets through length 2 classes 1
+descent-top sets through length 3 classes 1
+descent-top sets through length 4 classes 8
+descent-top sets through length 5 classes 8
+descent-top sets through length 6 classes 13
+descent-top sets through length 7 classes 15
+descent-top sets through length 8 classes 17
+nonsingleton: ['1243', '3412'] ['1423', '2413'] ['2143', '3421'] ['2314', '3124'] ['2431', '3142', '3241', '4132']

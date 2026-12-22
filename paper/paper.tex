@@ -1,0 +1,704 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\D}{\mathsf D}
+\newcommand{\Rl}{\mathsf R}
+\newcommand{\Id}{\mathsf I}
+\newcommand{\des}{\mathrm{des}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\V}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+
+\title[A joint equidistribution theorem for 2314 and 3124]{A joint equidistribution theorem for the patterns\\ 2314 and 3124, and two cases of a conjecture of Burstein}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs: \url{https://github.com/12fn/descent-tops-2314-3124}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+We prove that for every $n$ and all sets $S$ and $R$, the permutations of length $n$ that avoid $2314$, have descent-top set $S$ and have right-to-left maximum value set $R$ are as many as those that avoid $3124$ and have the same $S$ and $R$.
+This gives the equal distribution of descent-top sets for the pair $2314$, $3124$ and, by a short symmetry argument, for the pair $2431$, $3241$. These are the two missing cases of Conjecture 11 of Alexander Burstein, which classifies the patterns of length four by descent-top sets. Together with results of Zhou, Zang and Yan, of Dong, Liu and Zhao, and of Zhang and Zhao the whole conjecture follows. Some of these results are unrefereed preprints, and we did not check their proofs.
+In the same way, with theorems of Bloom, of Yan, Ge and Zhang, and of Hroskopf, we obtain the classification by the number of descents that Oleksandr Hroskopf conjectured.
+The proof reads a permutation from its largest value down, turns the two classes into fillings of Ferrers shapes, and compares the fillings by two linear changes of variables on words in two noncommuting letters. It gives no explicit bijection. The equality fails if the positions of the right-to-left maxima are recorded as well, and it fails on some non-square Ferrers boards.
+\end{abstract}
+\maketitle
+
+\section{The results}\label{sec:intro}
+A permutation $\pi=\pi_1\pi_2\cdots\pi_n$ of $[n]=\{1,\dots,n\}$ \emph{contains} the pattern $2314$ if it has four entries, not necessarily adjacent, in the same relative order as $2,3,1,4$. Otherwise it \emph{avoids} $2314$. The same words are used for every other pattern.
+A \emph{descent top} of $\pi$ is a value $\pi_i$ with $i<n$ and $\pi_i>\pi_{i+1}$. A \emph{right-to-left maximum} is a value that is larger than every entry to its right. In particular the last entry is a right-to-left maximum, and it is not a descent top.
+For example, $25314$ contains $2314$ (take $2,3,1,4$) and avoids $3124$. Its descent tops are $5$ and $3$, and its right-to-left maxima are $5$ and $4$.
+
+\begin{theorem}\label{main}
+Let $n\ge0$ and $S,R\subseteq[n]$. The number of permutations of length $n$ that avoid $2314$ and have descent-top set $S$ and right-to-left maximum value set $R$ is equal to the number of permutations of length $n$ that avoid $3124$ and have the same two sets.
+\end{theorem}
+
+Summing over all $R$, and then over all $S$ with $d$ elements, we obtain the following.
+
+\begin{corollary}\label{tops}
+For every $n$ and every $S\subseteq[n]$, equally many permutations of length $n$ with descent-top set $S$ avoid $2314$ and avoid $3124$. For every $n$ and $d$, equally many permutations of length $n$ with $d$ descents avoid $2314$ and avoid $3124$.
+\end{corollary}
+
+The joint statement gives a second pair of patterns. A \emph{right-to-left minimum} is a value that is smaller than every entry to its right.
+
+\begin{corollary}\label{second}
+Let $n\ge0$ and $S',R'\subseteq[n]$. Equally many permutations of length $n$ with descent-top set $S'$ and right-to-left minimum value set $R'$ avoid $3241$ and avoid $2431$. In particular, $3241$ and $2431$ have the same distribution of descent-top sets for every length.
+\end{corollary}
+\begin{proof}
+Let $n\ge1$. Call $\pi_i$ with $i<n$ and $\pi_i<\pi_{i+1}$ an \emph{ascent bottom}. Every value of $\pi$ except the last entry is either a descent top or an ascent bottom. The last entry is the smallest right-to-left maximum. So if $\pi$ has descent-top set $S$ and right-to-left maximum value set $R$, its set of ascent bottoms is
+\begin{equation}\label{asc}
+ [n]\setminus(S\cup\{\min R\}) .
+\end{equation}
+For a given $R$ this determines $S$, since $\min R\notin S$. By Theorem~\ref{main}, the avoiders of $2314$ and of $3124$ of length $n$ therefore have the same joint distribution of the set of ascent bottoms and the set of right-to-left maximum values.
+
+Now replace each value $v$ by $n+1-v$. This turns ascent bottoms into descent tops and right-to-left maxima into right-to-left minima, and it turns the patterns $2314$ and $3124$ into $3241$ and $2431$.
+\end{proof}
+
+Call two patterns \emph{Destop-equivalent} if for every $n$ and $S$ equally many permutations of length $n$ with descent-top set $S$ avoid each of them, and \emph{$\des$-equivalent} if the same holds for the number of descents.
+
+\begin{corollary}[Burstein's Conjecture 11, given the results in Table~\ref{tab:tops}]\label{burstein}
+The Destop-equivalence classes of the $24$ patterns of length four with more than one element are
+\[
+ \{1243,3412\},\ \{1423,2413\},\ \{2143,3421\},\ \{2314,3124\},\ \{2431,3142,3241,4132\}.
+\]
+\end{corollary}
+
+\begin{corollary}[Hroskopf's Conjecture 29, given the results in Table~\ref{tab:links}]\label{classes}
+The $\des$-equivalence classes of the $24$ patterns of length four are
+\begin{gather*}
+ \{1432,2143,3214,3421,4312\},\quad \{1243,2134,2341,3412,4123\},\\
+ \{1342,1423,2314,2413,3124\},\quad \{2431,3142,3241,4132,4213\},\\
+ \{1234\},\quad\{1324\},\quad\{4231\},\quad\{4321\}.
+\end{gather*}
+\end{corollary}
+
+Theorem~\ref{main} and Corollaries \ref{tops} and \ref{second} are proved here in full. The proof of the theorem takes up Sections \ref{sec:slots}--\ref{sec:psi}. Corollaries \ref{burstein} and \ref{classes} also depend on theorems of other authors. Some of these are in preprints that have not been refereed, and we did not check their proofs. Section~\ref{sec:class} lists each of them with its status. Section~\ref{sec:limits} shows two ways in which Theorem~\ref{main} cannot be extended.
+
+\section{The idea, and one small example}\label{sec:idea}
+Read the values of $\pi$ from $n$ down to $1$. For each value write $\Rl$ if it is a right-to-left maximum, $\D$ if it is another descent top, and $\A$ if it is neither. This word of $n$ letters determines $S$ and $R$. So the task is to count, for each such word, the avoiders of either pattern that have it.
+
+While we read, the values not yet read lie in gaps between the values already read. Avoiding $2314$ or $3124$ becomes a rule about the gaps that may receive the next value. The two rules look different. But for both patterns the letters $\Rl$ and $\D$ can be eliminated. As operations on configurations of gaps they satisfy
+\[
+ \Rl=\Id+\B,\qquad \D=\A\B-\Id-\B ,
+\]
+where $\Id$ does nothing and $\B$ creates a right-to-left maximum with a nonempty gap in front of it. So it is enough to compare the counts for words in $\A$ and $\B$.
+
+For such a word the permutations are simple. They consist of increasing blocks, each followed by a right-to-left maximum, and they correspond to fillings of a Ferrers shape with a single $1$ in each column and at least one $1$ in each row. Avoiding $2314$ means that the fillings avoid the words $312$ and $211$. Avoiding $3124$ means that they avoid $231$ and $221$.
+We go from one family to the other through a third one, with the words $312$ and $212$. In each of the three families a filling can be built by a machine whose states are ordered forests, written as words in two letters $x$ and $y$. One step adds a row, and the other deletes a column. Deleting a column always strips the first letter of the word. Only the rule for adding a row depends on the family. We construct two linear maps $\Phi$ and $\Psi$ on linear combinations of words that commute with the
+deletion and carry one rule for adding rows into another. Hence the numbers of ways to go from the empty state to the empty state agree. The map $\Phi$ works only for the sum over all possible sizes of the added row. These sizes determine the positions of the right-to-left maxima, and Section~\ref{sec:limits} shows that this information has to be given up.
+
+\subsection*{Example} Let $n=4$, $S=\{3\}$ and $R=\{4\}$. The word is $\Rl\D\A\A$, and the permutations with these sets are $1324$, $2314$ and $3124$. Two of them avoid $2314$, and two avoid $3124$. The elimination, with the letters in the order of reading, is
+\[
+ (\Id+\B)(\B\A-\Id-\B)\A\A=\B\A\A\A-\A\A-2\,\B\A\A+\B\B\A\A\A-\B\B\A\A .
+\]
+A word that begins with $\A$ counts nothing, since the largest value is a right-to-left maximum. For both patterns the counts are $1$, $0$, $1$, $5$ and $2$ for the five words, and $1-0-2\cdot1+5-2=2$. The words now have different lengths, although $n=4$ was fixed.
+
+The interesting word is $\B\B\A\A\A$. Here the right-to-left maxima are $5$ and $4$, and $1,2,3$ are distributed over the two blocks before them. Table~\ref{tab:six} lists the six ways. A filling is written as a word: its $v$th letter is the number of the block that contains $v$. Both patterns allow five of the six, but they exclude different ones.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Filling & $112$ & $121$ & $122$ & $211$ & $212$ & $221$\\
+Permutation & $12534$ & $13524$ & $15234$ & $23514$ & $25134$ & $35124$\\
+\midrule
+avoids $2314$; filling avoids $312$, $211$ & yes & yes & yes & no & yes & yes\\
+avoids $3124$; filling avoids $231$, $221$ & yes & yes & yes & yes & yes & no\\
+filling avoids $312$, $212$ & yes & yes & yes & yes & no & yes\\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\caption{The word $\B\B\A\A\A$: three families with five members each.}\label{tab:six}
+\end{table}
+
+\section{Reading a permutation from its largest value}\label{sec:slots}
+\subsection*{Codes} The \emph{code} of $\pi$ is the word of length $n$ in $\Rl,\A,\D$ described above, for the values $n,n-1,\dots,1$ in this order.
+
+\begin{lemma}\label{code}
+Let $n\ge1$ and $S,R\subseteq[n]$. If some permutation of length $n$ has descent-top set $S$ and right-to-left maximum value set $R$, then the permutations with these sets are exactly those with one particular code. Different pairs $(S,R)$ have different codes.
+\end{lemma}
+\begin{proof}
+The smallest right-to-left maximum is the last entry, which is not a descent top. Each other right-to-left maximum is larger than the entry after it and is a descent top. So $R$ consists of the values with letter $\Rl$, and $S$ consists of those with letter $\D$ and all elements of $R$ except $\min R$. Conversely, $S$ and $R$ determine every letter.
+\end{proof}
+
+If no permutation has the sets $S$ and $R$, both numbers in Theorem~\ref{main} are zero. For $n=0$ both are one. So we have to show that for every word $w$ in $\Rl,\A,\D$ equally many permutations with code $w$ avoid $2314$ and avoid $3124$.
+
+\subsection*{Slots} Suppose that the values $n,\dots,v+1$ have been read. All unread values are smaller than all values read. The unread entries form blocks: one in front of the leftmost entry read, one between any two neighbouring entries read, and one behind the rightmost entry read. The last block is the \emph{tail}. Every other block that is nonempty is called a \emph{slot}. At the start there is only the tail, and no slot. Now read $v$.
+\begin{itemize}
+\item If $v$ is a right-to-left maximum, it lies in the tail. The part of the tail in front of $v$ is empty or becomes a new slot, to the right of all others.
+\item Otherwise $v$ lies in a slot $X$. Let $L$ and $H$ be the parts of $X$ in front of and behind $v$. Each of them is empty or a slot, and $X$ is replaced by $L$, $v$, $H$. The entry next to $X$ on the right has been read, so it is larger than $v$. Hence $v$ is a descent top if and only if $H$ is nonempty.
+\end{itemize}
+So a letter $\Rl$ leaves the choice whether a slot is created. A letter $\A$ or $\D$ leaves the choice of the slot $X$ and the choice whether $L$ is empty. At the end no slot is left.
+
+\begin{lemma}\label{paths}
+The permutations with code $w$ correspond one-to-one to the sequences of such choices for the letters of $w$ that begin and end without slots.
+\end{lemma}
+\begin{proof}
+A permutation determines the choices. Conversely, perform the choices on a word that consists of the entries read and of marks for the slots. At the end no marks are left, and we have a permutation. A mark is removed only by replacing it with a word that contains an entry. So every mark stands for a nonempty block of this permutation, and the permutation gives back the choices.
+\end{proof}
+
+\begin{lemma}\label{cond}
+Consider the moments at which a value $v$ is read that is not a right-to-left maximum, and let $q$ be the rightmost entry already read. The permutation avoids $2314$ if and only if at each such moment every unread entry to the left of $v$ is smaller than every unread entry between $v$ and $q$. It avoids $3124$ if and only if at each such moment the unread entries between $v$ and $q$ are decreasing.
+\end{lemma}
+\begin{proof}
+In an occurrence of $2314$ or $3124$ let $v$ be the entry in the role of $3$. The entry in the role of $4$ is larger, so it has been read before $v$, and $v$ is not a right-to-left maximum. The entries in the roles of $1$ and $2$ are smaller than $v$ and unread. We may replace the entry in the role of $4$ by $q$, which is also larger than $v$ and lies at the same place or further to the right. Therefore $v$ plays the role of $3$ in some occurrence of $2314$ exactly if there are unread entries $b$ to the left of $v$ and $a$ between
+$v$ and $q$ with $a<b$. It does so for $3124$ exactly if there are unread entries $a<b$ between $v$ and $q$, with $a$ in front of $b$.
+\end{proof}
+
+All slots lie to the left of $q$. So the condition concerns the slots to the left of $X$ and $L$ on one side, and $H$ and the slots to the right of $X$ on the other. We call $H$, if nonempty, together with the slots to the right of $X$ the \emph{suffix} created by the step. Reading a right-to-left maximum creates no condition. We now describe what has to be remembered.
+
+\begin{lemma}[State for $2314$]\label{state1}
+The conditions collected so far are given by a strict partial order $\prec$ on the slots, where $X\prec Y$ means that all entries of $X$ are smaller than all entries of $Y$, and where $X\prec Y$ occurs only if $X$ lies to the left of $Y$. Moreover, the following holds for every initial segment $P$ of the list of slots.
+\begin{equation}\label{inv}
+ \text{If $X$ is maximal in $P$, the slots of $P$ to the right of $X$ are pairwise unrelated.}
+\end{equation}
+A slot $X$ may receive the next value if and only if it is maximal, and both choices for $L$ are then allowed. After the step, the slots to the left of $X$ keep their relations, $L$ inherits the relations $Y\prec X$, all these slots are $\prec$ all slots of the suffix, and the slots of the suffix are pairwise unrelated. A new slot created by a letter $\Rl$ is unrelated to all others.
+\end{lemma}
+\begin{proof}
+At the start there is nothing to prove. The next value $v$ is the largest unread one. If $X\prec Y$, then $Y$ contains a larger value than all of $X$, so $v$ is not in $X$. If $X$ is maximal, then taking $v$ from $X$ violates no condition. Conversely, a condition $X\prec Y$ is violated in the final permutation only if at some moment an entry is read from $X$, or from a slot that remains of $X$, while a part of $Y$ is still unread. So avoiding $2314$ means that every step uses a maximal slot.
+
+Let $X$ be maximal. The old conditions $Y\prec X$ become $Y\prec L$ and $Y\prec H$. By Lemma~\ref{cond} the new condition is that $L$ and all slots to the left of $X$ are $\prec$ all slots of the suffix. This includes $Y\prec H$ and all old relations between slots on the two sides of $X$. By \eqref{inv} for the whole list there are no old relations among the slots to the right of $X$, and $H$ has none with them because $X$ is maximal. This is the stated new relation, and it is transitive.
+
+It remains to verify \eqref{inv} after a step. If a slot is appended, only the whole list is a new initial segment. If its maximal element $X$ is an old slot, then $X$ was maximal before, the old slots to the right of it are unrelated, and the new slot is unrelated to all. In the other case, an initial segment that ends at $L$ or earlier has the same relations as an initial segment of the old list, with $L$ in the place of $X$. If the initial segment contains slots of the suffix, then only those are maximal, and they are pairwise unrelated.
+\end{proof}
+
+\begin{lemma}[State for $3124$]\label{state2}
+The conditions collected so far are given by a division of the list of slots into \emph{free} slots, which have no condition, and \emph{decreasing groups}. A decreasing group consists of one or more consecutive slots, and its condition is that the entries of these slots, read from left to right, are decreasing. A free slot may receive the next value, with both choices for $L$. The first slot of a decreasing group may receive it if $L$ is empty. No other slot may receive it. After the step, the slots to the left of $X$ are unchanged, $L$ is a free slot if it
+is nonempty, and the suffix is one decreasing group if it is nonempty. A new slot created by a letter $\Rl$ is free.
+\end{lemma}
+\begin{proof}
+Since $v$ is the largest unread value, it must be the first entry of its decreasing group, and this is sufficient. In a free slot there is no restriction. By Lemma~\ref{cond} the new condition is that the suffix is decreasing. It includes the old conditions on the rest of the group of $X$ and on all groups further to the right. As $X$ is free or the first slot of its group, the groups to its left are not affected.
+\end{proof}
+
+A free slot and a decreasing group with one slot are different things. The former has no condition on its entries.
+
+\subsection*{Eliminating two letters} The rules in Lemmas \ref{state1} and \ref{state2} depend only on the state, that is, on the number of slots and the partial order, or on the number of slots and the division into free slots and groups. We let the letters act as linear operators on formal sums of states, separately for each of the two patterns. The operator $\A$ sends a state to the sum of the states reached by all allowed choices for a letter $\A$, with multiplicity, and $\Rl$ and $\D$ are defined in the same way. Let $\Id$ be the identity, and let $\B$ append a slot on the right that is unrelated to all others, or free. In a product of
+operators the rightmost one is applied first.
+
+\begin{proposition}\label{slotid}
+For both patterns $\Rl=\Id+\B$ and
+\begin{equation}\label{ab}
+ \A\B=\Id+\B+\D .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first statement is the rule for $\Rl$. For the second, append a slot $F$ on the right by $\B$ and then perform a step $\A$. In this step $H$ is empty.
+
+If $F$ receives the value, the suffix is empty. The slot $F$ disappears, or $L$ is left as a slot at the right end without any condition. This gives $\Id+\B$.
+
+Suppose that an old slot $X$ receives the value. This is allowed under exactly the same conditions as before $F$ was appended, with the same choices for $L$. The suffix consists of the old slots to the right of $X$ and of $F$. In a step $\D$ at the same slot of the original state, the suffix consists of $H$ and of the old slots to the right of $X$. Both suffixes have the same number of slots. For $2314$ they are sets of pairwise unrelated slots above everything to their left, and for $3124$ they are single decreasing groups. So the two resulting states are equal, and the sum over all $X$ and $L$ is $\D$.
+\end{proof}
+
+For a word $u$ in the letters $\Rl,\A,\D,\B$, in the order of reading, let $N_{2314}(u)$ and $N_{3124}(u)$ be the coefficient of the state without slots after applying the letters of $u$, one after the other, to the state without slots. By Lemmas \ref{paths}, \ref{state1} and \ref{state2}, for a word $w$ in $\Rl,\A,\D$ these are the numbers of avoiders with code $w$. By Proposition~\ref{slotid} each of them is an integer combination of the numbers for words in $\A$ and $\B$, with the same coefficients for both patterns.
+It is no problem that these words have different lengths, because the rules use only the relative order of the values. So Theorem~\ref{main} follows from the next statement, whose proof takes up Sections \ref{sec:fill}--\ref{sec:psi}.
+
+\begin{proposition}\label{abwords}
+$N_{2314}(u)=N_{3124}(u)$ for every word $u$ in the letters $\A$ and $\B$.
+\end{proposition}
+
+\section{Fillings of Ferrers shapes}\label{sec:fill}
+Let $u$ be a word in $\A$ and $\B$ with $a$ letters $\A$ and $b$ letters $\B$. For $\tau=2314$ or $3124$, the number $N_\tau(u)$ counts the permutations of length $a+b$ that avoid $\tau$, whose code is $u$ with each $\B$ read as $\Rl$, and in which each right-to-left maximum has a nonempty \emph{block} in front of it. Here the blocks are the maximal runs of entries that are not right-to-left maxima.
+
+Let $r_1>\dots>r_b$ be the right-to-left maxima, in the order of reading and also from left to right, and let block $j$ be the one in front of $r_j$. In such a permutation each block is increasing, since it contains no descent top. All its entries are smaller than $r_j$, because $r_j$ is the largest entry behind $r_{j-1}$. Conversely, distribute the $a$ other values over the $b$ blocks so that no block is empty and each value in block $j$ is smaller than $r_j$, and write each block in increasing order. The result is a permutation of the required kind.
+
+This is a filling of a Ferrers shape. The shape $\lambda(u)$ has one column for each letter $\A$, ordered from left to right by \emph{increasing} value, that is, against the order of reading. The height $h(c)$ of the column $c$ is the number of right-to-left maxima that are larger than its value. The heights decrease weakly from left to right. Rows are numbered from the bottom. A \emph{filling} $f$ puts a single $1$ into each column $c$, in row $f(c)\le h(c)$, where $f(c)$ is the number of the block that contains the value. The \emph{row sums} are the block sizes, and they have to be positive.
+
+We say that a filling contains a word $\omega_1\omega_2\omega_3$, such as $312$ or $211$, if there are columns $c_1<c_2<c_3$ such that $f(c_1)f(c_2)f(c_3)$ has the same relative order as $\omega_1\omega_2\omega_3$, including equalities, and such that $\max_i f(c_i)\le h(c_3)$. The last condition says that the rectangle spanned by the three $1$'s \emph{fits} into the shape.
+
+\begin{proposition}\label{fill}
+$N_{2314}(u)$ is the number of fillings of $\lambda(u)$ with positive row sums that avoid $312$ and $211$. $N_{3124}(u)$ is the number of those that avoid $231$ and $221$.
+\end{proposition}
+\begin{proof}
+In an occurrence of $2314$ or $3124$ the first three entries are not right-to-left maxima. Conversely, take three entries, none of them a right-to-left maximum, in the relative order $231$ or $312$. Let $m$ be the largest of them and let the last of them be in block $j$. The largest entry behind the last one is $r_j$. So the triple extends to an occurrence of $2314$ or $3124$ if and only if $r_j>m$. The column of $m$ is $c_3$, and $j=\max_if(c_i)$ because blocks are numbered from left to right. So the triple extends if and only if the rectangle fits.
+
+Let $a'<b'<c'$ be the three values, in columns $c_1<c_2<c_3$. They are in the order $b'c'a'$ if and only if their blocks satisfy $f(c_2)\le f(c_3)<f(c_1)$, since blocks are increasing. Then $f(c_1)f(c_2)f(c_3)$ is of type $312$ or $211$. They are in the order $c'a'b'$ if and only if $f(c_3)<f(c_1)\le f(c_2)$, which is type $231$ or $221$.
+\end{proof}
+
+If some height is zero, or if positive row sums are impossible, both numbers are zero.
+
+\section{Building the fillings: scans, forests and codes}\label{sec:scan}
+We compare three families of fillings of the same shape. We call them \emph{cases} and denote them by a sign.
+\begin{center}
+\smallskip
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Case & Words to avoid & Order in a band & Pattern $q$\\
+\midrule
+$(+)$ & $312$, $211$ & increasing & $312$\\
+$(-)$ & $312$, $212$ & decreasing & $312$\\
+$(*)$ & $231$, $221$ & increasing & $231$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\end{center}
+\subsection*{Separating equal rows} Replace each row with row sum $k$ by a \emph{band} of $k$ rows of the same width, and distribute its $1$'s over the rows of the band, one in each, from left to right in increasing or decreasing order as the table says. The result is a \emph{placement} with one $1$ in each row and column, and the filling can be recovered from it and the bands. Containment of $q$ in a placement is defined as for fillings.
+
+\begin{lemma}\label{expand}
+In each case, a filling avoids the two words if and only if its placement avoids $q$.
+\end{lemma}
+\begin{proof}
+All rows of a band have the same width, so it does not change whether a rectangle fits. Three $1$'s in different bands form $q$ in the placement if and only if they do so in the filling. Three $1$'s in one band are monotone and never form $312$ or $231$. Let exactly two $1$'s of an occurrence of $q$ be in one band. Then they have neighbouring ranks. In $312$ the ranks $1,2$ appear in increasing order and the ranks $2,3$ in decreasing order. So an increasing band gives exactly the word $211$ and a decreasing band exactly the word $212$. In
+$231$ the ranks $2,3$ appear in increasing order and the ranks $1,2$ in decreasing order. So an increasing band gives exactly the word $221$.
+\end{proof}
+
+\subsection*{The scan} In the next lemma, words with distinct entries are identified if they have the same relative order. So a state is a permutation, possibly the empty one $\emptyset$.
+
+\begin{lemma}[Scan]\label{scan}
+Let $u=u_1\cdots u_\ell$ be a word in $\A$ and $\B$ with $b$ letters $\B$, and let $k_1,\dots,k_b\ge1$. In each of the three cases, the fillings of $\lambda(u)$ with row sums $k_1,\dots,k_b$ that avoid the two words of the case correspond one-to-one to the sequences $\emptyset=\sigma_0,\sigma_1,\dots,\sigma_\ell=\emptyset$ of $q$-avoiding permutations with the following property.
+\begin{itemize}
+\item If $u_t=\A$, then $\sigma_t$ arises from $\sigma_{t-1}$ by deleting the last entry.
+\item If $u_t$ is the $j$th letter $\B$, then $\sigma_t$ arises from $\sigma_{t-1}$ by inserting $k_j$ new entries that are larger than all others and appear, from left to right, in the order prescribed for a band.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Read $u$ from right to left. At a letter $\A$, pass to the next column of the shape. At the $j$th letter $\B$, remove row $j$ with its band. This visits the columns from left to right and removes the rows from the top to the bottom. The columns that belong to letters $\A$ to the right of the $j$th letter $\B$ in $u$ are exactly those with height at least $j$. So row $j$ is removed just after the last column that meets it. Let $\sigma_t$ be the relative order of the $1$'s in the visited columns and the remaining rows, read from left to right, when exactly the letters $u_{t+1},\dots,u_\ell$ have been
+read. Then $\sigma_\ell=\sigma_0=\emptyset$. If $u_t=\A$, the permutation $\sigma_{t-1}$ has one more entry than $\sigma_t$, at its right end. If $u_t$ is the $j$th letter $\B$, the permutation $\sigma_t$ still contains the $k_j$ points of band $j$, which are its largest entries, and $\sigma_{t-1}$ does not. So the sequence has the stated form.
+
+An occurrence of $q$ in the placement, with last column $c_3$, fits if and only if its three rows are still present when $c_3$ is visited. This holds if and only if its three points are present together at some time. So the placement avoids $q$ if and only if all $\sigma_t$ do.
+
+Conversely, let a sequence be given and follow it from $\sigma_\ell$ down to $\sigma_0$. Each $\A$ creates a column, and the $j$th letter $\B$ tells which $k_j$ of the columns present are removed. Put the $1$'s of these columns into row $j$. This is allowed, because row $j$ is removed after these columns have been visited. Each column is removed at some time, since $\sigma_0=\emptyset$. So we obtain a filling with row sums $k_1,\dots,k_b$. Of two points present at the same time and removed at different times, the one removed earlier has the larger row in the filling and the larger entry in the
+sequence. Two points removed together are in the prescribed order. So the filling leads back to the given sequence. The two constructions are inverse to each other.
+\end{proof}
+
+Figure~\ref{fig:scan} shows an example. For $u=\B\A\B\A\A\A$ the filling $2121$ contains $212$, so it is not in case $(-)$. It avoids $211$ in our sense, although the columns $1,2,4$ carry $2,1,1$, because this rectangle does not fit.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.6cm,y=.6cm]
+\foreach \x/\h in {0/2,1/2,2/2,3/1}{\foreach \y in {1,...,\h}{\draw (\x,\y-1) rectangle (\x+1,\y);}}
+\foreach \x/\y in {0/2,1/1,2/2,3/1}{\node at (\x+.5,\y-.5) {$1$};}
+\foreach \x/\v in {0/1,1/2,2/3,3/5}{\node[below] at (\x+.5,0) {\small $\v$};}
+\node[left] at (0,.5) {\small $r_1=6$};\node[left] at (0,1.5) {\small $r_2=4$};
+\node at (1.5,-1.7) {\small filling $2121$};
+\begin{scope}[shift={(6,0)}]
+\foreach \y in {1,2}{\foreach \x in {0,...,3}{\draw[black!45] (\x,\y-1) rectangle (\x+1,\y);}}
+\foreach \y in {3,4}{\foreach \x in {0,...,2}{\draw[black!45] (\x,\y-1) rectangle (\x+1,\y);}}
+\draw[thick] (0,0)--(4,0)--(4,2)--(3,2)--(3,4)--(0,4)--cycle (0,2)--(3,2);
+\foreach \x/\y in {0/3,1/1,2/4,3/2}{\fill (\x+.5,\y-.5) circle (2.6pt);}
+\node at (2,-1.7) {\small placement in case $(+)$};
+\end{scope}
+\node[anchor=west] at (11.3,1.2) {\small\begin{tabular}{@{}c|ccccccc@{}}
+$u_t$ & & $\B$ & $\A$ & $\B$ & $\A$ & $\A$ & $\A$\\
+$\sigma_t$ & $\emptyset$ & $12$ & $1$ & $213$ & $21$ & $1$ & $\emptyset$\\
+code & $1$ & $yy$ & $y$ & $yxy$ & $xy$ & $y$ & $1$
+\end{tabular}};
+\node at (16.2,-1.7) {\small sequence of Lemma~\ref{scan}};
+\end{tikzpicture}
+\caption{The permutation $256134$. Its right-to-left maxima are $6$ and $4$, its blocks are $25$ and $13$, and $u=\B\A\B\A\A\A$. The codes in the last line are defined below.}\label{fig:scan}
+\end{figure}
+
+\subsection*{Forests} An ordered forest is a sequence of rooted trees in which the children of each vertex are ordered. \emph{Preorder} lists each root before the vertices below it, and \emph{postorder} lists it after them. Trees and children are visited from left to right in both. A root has depth $1$.
+
+\begin{lemma}\label{forest}
+\textup{(a)} Label the $m$ vertices of an ordered forest by $1,\dots,m$ in preorder and read the labels in postorder. This is a bijection from the ordered forests with $m$ vertices to the $312$-avoiding permutations of length $m$.
+
+\textup{(b)} Label them in postorder and read the labels in preorder. This is a bijection to the $231$-avoiding permutations of length $m$.
+\end{lemma}
+\begin{proof}
+(a) Write a permutation as $\alpha\,1\,\beta$. It avoids $312$ if and only if $\alpha$ and $\beta$ do and every entry of $\alpha$ is smaller than every entry of $\beta$. Indeed, entries $s$ of $\alpha$ and $t$ of $\beta$ with $s>t$ give the occurrence $s1t$. If there are none, an occurrence of $312$ lies entirely in $\alpha$ or in $\beta$: if its first entry is in $\alpha$, its last one is smaller than the first and larger than the middle one, so it is neither in $\beta$ nor equal to $1$. On the side of forests, the root of the first tree has label $1$ and ends this tree in postorder. The
+forest below it carries the next labels and is read before it. The other trees carry the largest labels and are read after it. So the claim follows by induction, with $\alpha$ for the forest below the first root and $\beta$ for the other trees.
+
+(b) Write a permutation as $\alpha\,m\,\beta$ with its largest entry $m$. In the same way, it avoids $231$ if and only if $\alpha$ and $\beta$ do and every entry of $\alpha$ is smaller than every entry of $\beta$. On the side of forests, $m$ is the root of the last tree, $\alpha$ belongs to the other trees, and $\beta$ to the forest below that root.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.85cm,every node/.style={inner sep=2pt}]
+\newcommand{\fo}[6]{
+\node (a) at (1,2) {$#1$};\node (b) at (0.3,1) {$#2$};\node (c) at (1.7,1) {$#3$};\node (d) at (1.7,0) {$#4$};
+\node (e) at (3,2) {$#5$};\node (f) at (3,1) {$#6$};
+\draw (a)--(b) (a)--(c) (c)--(d) (e)--(f);}
+\fo{1}{2}{3}{4}{5}{6}
+\node at (1.65,-.8) {\small (a) permutation $243165$, code $xyxxyy$};
+\begin{scope}[shift={(8,0)}]
+\fo{4}{1}{3}{2}{6}{5}
+\node at (1.65,-.8) {\small (b) permutation $413265$, code $xyxxxy$};
+\end{scope}
+\end{tikzpicture}
+\caption{One forest with its labels, permutation and code for $q=312$ (left) and for $q=231$ (right).}\label{fig:forest}
+\end{figure}
+
+\subsection*{Codes of states} We attach to a $q$-avoiding permutation $\sigma$ a word in the letters $x$ and $y$. Delete the last entry again and again until nothing is left. Each time, before deleting, write $y$ if the last tree of the current forest is a single vertex, and $x$ otherwise. This is the \emph{code} of $\sigma$ (Figure~\ref{fig:forest}). Its length is the length of $\sigma$, and it ends in $y$ unless it is empty. We write $1$ for the empty word, and $\W$ for the set that consists of $1$ and all words ending in $y$. For
+$w=w_1\cdots w_m\in\W$ let $w_{>i}=w_{i+1}\cdots w_m$, and let $h(w)$ be the position of the first $y$, with $h(1)=0$. Different permutations can have the same code. But the code determines how many permutations with a given code can follow:
+
+\begin{proposition}\label{rules}
+Let $\sigma$ be a $q$-avoiding permutation with code $w$. Deleting its last entry strips the first letter of $w$. For $k\ge1$ consider all $q$-avoiding permutations that arise from $\sigma$ by inserting $k$ new largest entries in the order prescribed for the case. Their codes, with multiplicity, are the following, each listed once.
+\begin{itemize}
+\item[$(+)$] $\beta\,w_{>i}$ for $0\le i\le h(w)$ and every word $\beta$ ending in $y$ with $i$ letters $x$ and $k$ letters $y$.
+\item[$(-)$] $x^{i+k-1}y\,w_{>i}$ for $0\le i\le h(w)$.
+\item[$(*)$] $y^{k-1}x^iy\,w_{>i}$ for $i=0$ and for every $i$ with $w_i=y$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+The first statement is the definition of the code.
+
+\emph{Cases $(+)$ and $(-)$.} Here $q=312$ and we use Lemma~\ref{forest}(a). The last entry is the root of the last tree. Deleting it leaves its children as roots of trees. The largest entry is the last vertex $z$ in preorder. It is a leaf, and it is reached from the last root by passing to the last child again and again. Let $z$ have depth $h$, with $h=0$ for the empty forest. Deleting last entries removes the vertices on this path one after the other, and the last tree is a single vertex for the first time when only $z$ is left of the path. So $h=h(w)$.
+
+Inserting one new largest entry means adding a new last vertex in preorder. It can be a new last root, or a new last child of any vertex on the path to $z$. So it has depth $i+1$ for some $i$ with $0\le i\le h(w)$, and each depth occurs once. Its $i$ ancestors are the first $i$ vertices of the path. If we delete them, we have written $x^i$, and the new vertex is the last tree. Then we write $y$ and delete it. What is left is the original forest after $i$ deletions. So the new code is
+\begin{equation}\label{one}
+ x^iy\,w_{>i} .
+\end{equation}
+
+Now insert $k$ entries one after the other, by increasing size. Two vertices that are consecutive in preorder appear in postorder in the reverse order if and only if the second is a child of the first. So if the new entries have to be decreasing from left to right, each new vertex after the first is a child of the preceding one. By \eqref{one} the code is $x^{i+k-1}y\,w_{>i}$, where $i+1$ is the depth of the first new vertex.
+
+If the new entries have to be increasing, the depths of the new vertices are weakly decreasing. After the first insertion the code is $x^{s-1}y\,w_{>i}$ with $s=i+1$. An insertion at depth $s'$ with $1\le s'\le s$ replaces the initial run $x^{s-1}y$ by $x^{s'-1}y\,x^{s-s'}y$, by \eqref{one}. The next insertion acts in the same way on the run $x^{s'-1}y$, and so on. The two runs have the lengths $s'$ and $s+1-s'$, which can be any two positive numbers with sum $s+1$. The step can be undone by merging the first two runs and shortening the result by one letter. Hence after $k$
+insertions we have each sequence of $k$ runs with total length $i+k$ exactly once. These are the words $\beta$.
+
+\emph{Case $(*)$.} Here $q=231$ and we use Lemma~\ref{forest}(b). The last entry is the last vertex in preorder. It is a leaf. If the last tree has $s$ vertices, then the last $s$ entries belong to it, its root is deleted last, and the code begins with $x^{s-1}y$. So the code lists the trees from right to left, and the last $j$ trees occupy it up to the $j$th letter $y$.
+
+A new largest entry is a new last vertex in postorder, that is, a new last root. It takes the last $j$ trees as the forest below it, for any $j$ from $0$ to the number of trees. If these trees have $i$ vertices, then $i=0$ or $w_i=y$, and the code becomes $x^iy\,w_{>i}$. The next new entry has to appear to the right of this root in preorder. So the root is not below the next one, and the next one takes no tree at all. It is a single vertex and puts one more $y$ in front. The same holds for all further entries.
+\end{proof}
+
+In Figure~\ref{fig:scan}, for instance, the step from $1$ to $213$ inserts two entries in case $(+)$. Here $w=y$, $i=1$ and $\beta=yxy$.
+
+\section{The first change of variables}\label{sec:phi}
+\subsection*{Operators} Let $\V$ be the space of formal series $\sum_{w\in\W}c_w\,w$ with rational coefficients. Such series, and more generally series in all words in the noncommuting letters $x$ and $y$, are multiplied by concatenation. If $g$ is a series without constant term, then $(1-g)^{-1}=1+g+g^2+\cdots$ is defined. Let $\eps(f)$ be the coefficient of the empty word $1$ in $f$.
+
+Let $U_x$ be the operator that strips the first letter of a word if it is $x$, and that maps all other words, including $1$, to zero. Define $U_y$ in the same way and put $U=U_x+U_y$. For each of the cases $+,-,*$ let $M(w)$ be the sum of all words in Proposition~\ref{rules}, over all $k\ge1$, and call this operator $M_+$, $M_-$ and $M_*$. All operators in this and the next section shorten a word by at most one letter. So they extend to $\V$ and can be composed, because every coefficient of the result is a finite sum.
+
+By Lemma~\ref{scan} and Proposition~\ref{rules}, the number of fillings of $\lambda(u)$ with positive row sums that avoid the two words of a case is
+\begin{equation}\label{count}
+ N_\bullet(u)=\eps\bigl(X_\ell\cdots X_2X_1(1)\bigr),\qquad X_t=\begin{cases}U&\text{if }u_t=\A,\\ M_\bullet&\text{if }u_t=\B,\end{cases}
+\end{equation}
+with $\bullet$ one of $+,-,*$. By Proposition~\ref{fill}, $N_{2314}(u)=N_+(u)$ and $N_{3124}(u)=N_*(u)$.
+
+\subsection*{A recursion for adding a row} Define the following series.
+\begin{center}
+\smallskip
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Case & $G$ & $E$\\
+\midrule
+$(-)$ & $G_-=(1-x)^{-1}y$ & $E_-=x$\\
+$(+)$ & $G_+=(1-y)^{-1}y$ & $E_+=(1-y)^{-1}x$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\end{center}
+A series in front of an operator denotes multiplication from the left.
+
+\begin{lemma}\label{rec}
+In the cases $+$ and $-$ let $K=\sum_{j\ge0}E^j\,G\,U\,U_x^{\,j}$. Then
+\begin{equation}\label{K}
+ M=G+E\,K,\qquad K=G\,U+E\,K\,U_x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $i$ we sum the words that Proposition~\ref{rules} puts in front of $w_{>i}$ over all $k\ge1$. In case $(-)$ the sum is $x^i(1-x)^{-1}y=E_-^iG_-$. In case $(+)$ it is the sum of all words that end in $y$ and contain exactly $i$ letters $x$. Each $x$ is preceded by any number of letters $y$, and at least one $y$ follows the last $x$. So the sum is $\bigl((1-y)^{-1}x\bigr)^i(1-y)^{-1}y=E_+^iG_+$. Hence in both cases $M(w)=\sum_{i=0}^{h(w)}E^iG\,w_{>i}$. For $w\ne1$ the word $w$ begins with exactly $h(w)-1$ letters $x$. So $U\,U_x^{\,j}(w)$ is $w_{>j+1}$ if $j+1\le h(w)$, and
+otherwise it is zero. This gives $M=G+EK$. The second equation is the definition of $K$ with the term $j=0$ written separately.
+\end{proof}
+
+The second equation in \eqref{K} determines $K(w)$ by induction on the length of $w$. In particular $K(1)=0$.
+
+\subsection*{The substitution} Put
+\[
+ C=(1-y+x)^{-1}=\sum_{m\ge0}(y-x)^m,\qquad Q=Cx,\qquad P=Cy ,
+\]
+and let $\Phi$ be the substitution $x\mapsto Q$, $y\mapsto P$. So $\Phi$ is linear and multiplicative, and $\Phi(1)=1$. As $Q$ and $P$ have no constant term, $\Phi$ is defined on series, it maps $\V$ to $\V$, and $\eps\Phi=\eps$. The first terms are $\Phi(y)=y+yy-xy+\cdots$.
+
+\begin{lemma}\label{comm}
+As operators on $\V$, with $\eps(f)$ regarded as a constant series,
+\begin{equation}\label{UPhi}
+ U\Phi=\Phi U,\qquad U_x\Phi=\Phi U_x-\Phi+\eps .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $1$, both sides of the first equation are $0$, and those of the second are $0$ and $0-1+1$. Now let $z$ be a letter, $zf\in\W$ and $g=\Phi(f)$. Then $\Phi(zf)=Czg$, and $C=1+(y-x)C$ gives
+\[
+ Czg=zg+y\,Czg-x\,Czg .
+\]
+Stripping first letters, we get $U(Czg)=g$ and $U_x(Czg)=[z=x]\,g-Czg$, where $[z=x]$ is $1$ if $z=x$ and $0$ otherwise. This is the claim, as $U(zf)=f$, $U_x(zf)=[z=x]f$ and $\eps(zf)=0$.
+\end{proof}
+
+\begin{proposition}\label{plusminus}
+$M_+\Phi=\Phi M_-$. Consequently $N_+(u)=N_-(u)$ for every word $u$ in $\A$ and $\B$.
+\end{proposition}
+\begin{proof}
+We use some identities between series. First,
+\[
+ 1+E_+=(1-y)^{-1}(1-y+x),\qquad (1+E_+)^{-1}=C(1-y),
+\]
+and therefore
+\begin{equation}\label{ser}
+ (1+E_+)^{-1}G_+=P,\qquad (1+E_+)^{-1}E_+=Q,\qquad 1-Q=(1+E_+)^{-1},\qquad E_+(1-Q)=Q .
+\end{equation}
+For the last one note that $E_+$ commutes with $(1+E_+)^{-1}$. Moreover
+\begin{equation}\label{PhiG}
+ \Phi(G_-)=(1-Q)^{-1}P=(1+E_+)P=G_+ .
+\end{equation}
+
+Let $H_1=K_+\Phi$. By \eqref{K}, \eqref{UPhi} and $K_+(1)=0$,
+\[
+ H_1=G_+U\Phi+E_+K_+U_x\Phi=G_+\Phi U+E_+H_1U_x-E_+H_1 .
+\]
+We bring the last term to the left, multiply by $(1+E_+)^{-1}$ from the left, and use \eqref{ser}. The result is
+\begin{equation}\label{H}
+ H=P\,\Phi U+Q\,H\,U_x
+\end{equation}
+for $H=H_1$. Now let $H_2=(1-Q)\,\Phi K_-$. We apply $\Phi$ to the recursion \eqref{K} for $K_-$ and use \eqref{PhiG}. This gives $\Phi K_-=(1-Q)^{-1}P\,\Phi U+Q\,\Phi K_-U_x$. After multiplication by $1-Q$, which commutes with $Q$, we see that $H=H_2$ satisfies \eqref{H} as well. Equation \eqref{H} determines $H(w)$ by induction on the length of $w$. Hence $H_1=H_2$, that is,
+\[
+ K_+\Phi=(1-Q)\,\Phi K_- .
+\]
+With \eqref{K}, \eqref{ser} and \eqref{PhiG} it follows that
+\[
+ M_+\Phi=G_+\Phi+E_+(1-Q)\,\Phi K_-=\Phi(G_-)\Phi+Q\,\Phi K_-=\Phi\,(G_-+xK_-)=\Phi M_- .
+\]
+
+For the second statement start with $1=\Phi(1)$ in \eqref{count}, move $\Phi$ to the left through all factors, using $U\Phi=\Phi U$ and $M_+\Phi=\Phi M_-$, and use $\eps\Phi=\eps$.
+\end{proof}
+
+\begin{remark}\label{rowsums}
+The equality $N_+=N_-$ holds only for the sum over all positive row sums. In the example of Table~\ref{tab:six}, the fillings with row sums $(2,1)$ are $112$, $121$ and $211$, of which case $(+)$ allows $2$ and case $(-)$ allows $3$. For the row sums $(1,2)$ the numbers are $3$ and $2$.
+\end{remark}
+
+\section{The second change of variables, and the end of the proof}\label{sec:psi}
+It remains to compare the cases $(-)$ and $(*)$. This time the row sums can be fixed.
+
+\begin{proposition}\label{gkz}
+For every Ferrers shape $\lambda(u)$ and all positive row sums, equally many fillings avoid $\{231,221\}$ and avoid $\{312,212\}$.
+\end{proposition}
+
+This statement is contained in Theorem 12 of Guo, Krattenthaler and Zhang \cite{GKZ}, and the idea of using it here comes from their paper. We give a proof that does not depend on it, and that fits the operators above. It was found by the AI referee mentioned in Section~\ref{sec:check}.
+
+For $k\ge1$ let $M_{-,k}$ and $M_{*,k}$ be the parts of $M_-$ and $M_*$ that belong to $k$ new entries. They lengthen a word by exactly $k$ letters. Let
+\[
+ K_*(w)=\sum_{i:\,w_i=y}x^iy\,w_{>i},\qquad J(w)=\sum_{i=1}^{h(w)}x^{i-1}y\,w_{>i} .
+\]
+The operator $J$ preserves the length and $K_*$ increases it by one. From these definitions and Proposition~\ref{rules} we read off
+\begin{gather}
+ K_*=x\,(y\,U_y+K_*U),\qquad J=y\,U+x\,J\,U_x,\label{KJ}\\
+ (1-y)\,M_*=y+K_*,\qquad (1-x)\,M_-=y+x\,J .\label{MM}
+\end{gather}
+For the first equation in \eqref{KJ} distinguish the first letter of $w$: we have $K_*(xg)=x\,K_*(g)$ and $K_*(yg)=xy\,g+x\,K_*(g)$. For \eqref{MM} sum over $k$.
+
+Define a linear map $\Psi$ on $\V$ by recursion on the length:
+\[
+ \Psi(1)=1,\qquad \Psi(xf)=y\,\Psi(f),\qquad \Psi(yf)=y\,\Psi(f)+K_*\Psi(f)-y\,\Psi(Jf) .
+\]
+This makes sense because $J$ preserves the length, and $\Psi$ preserves the length as well.
+
+\begin{lemma}\label{psi}
+$M_*\Psi=\Psi M_-$ and $U\Psi=\Psi U$.
+\end{lemma}
+\begin{proof}
+(a) The rule for $\Psi(xf)$ gives $\Psi\bigl((1-x)^{-1}f\bigr)=(1-y)^{-1}\Psi(f)$ if $\eps(f)=0$. Hence, by \eqref{MM},
+\[
+ (1-y)\,\Psi M_-f=\Psi(yf)+y\,\Psi(Jf)=y\,\Psi(f)+K_*\Psi(f)=(1-y)\,M_*\Psi f .
+\]
+
+(b) We show that $U_y\Psi=\Psi U-\Psi JU_y$. On $1$ both sides vanish. On $xg$ both sides are $\Psi(g)$. On $yg$ the right side is $\Psi(g)-\Psi(Jg)$. So is the left side, since all words in $K_*\Psi(g)$ begin with $x$.
+
+(c) We show $U\Psi=\Psi U$ on $\W$ by induction on the length. It is clear on $1$ and on $xg$. On $yg$ we have $U\Psi(yg)=\Psi(g)+UK_*\Psi(g)-\Psi(Jg)$, so we need $UK_*\Psi(g)=\Psi(Jg)$. By \eqref{KJ}, $UK_*=y\,U_y+K_*U$. With (b) and the induction hypothesis for $g$ this gives
+\[
+ UK_*\Psi(g)=y\,\Psi(Ug)-y\,\Psi(JU_yg)+K_*\Psi(Ug) .
+\]
+On the other hand, by \eqref{KJ} and the definition of $\Psi$,
+\[
+ \Psi(Jg)=\Psi(y\,Ug)+y\,\Psi(JU_xg)=y\,\Psi(Ug)+K_*\Psi(Ug)-y\,\Psi(JUg)+y\,\Psi(JU_xg) .
+\]
+The two expressions agree because $U-U_x=U_y$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{gkz}]
+Since $\Psi$ preserves the length, comparing the parts of $M_*\Psi=\Psi M_-$ that lengthen a word by $k$ letters gives $M_{*,k}\Psi=\Psi M_{-,k}$ for each $k\ge1$. For fixed row sums $k_1,\dots,k_b$ the number of fillings is given by \eqref{count} with $M_{\bullet,k_j}$ at the $j$th letter $\B$. As before, start with $1=\Psi(1)$, move $\Psi$ to the left, and use $\eps\Psi=\eps$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{abwords} and of Theorem~\ref{main}]
+By Propositions \ref{fill}, \ref{plusminus} and \ref{gkz}, the last one summed over all positive row sums,
+\[
+ N_{2314}(u)=N_+(u)=N_-(u)=N_*(u)=N_{3124}(u)
+\]
+for every word $u$ in $\A$ and $\B$. As explained before Proposition~\ref{abwords}, this proves Theorem~\ref{main}.
+\end{proof}
+
+The maps $\Phi$ and $\Psi$ are defined on linear combinations, and $\Phi$ has negative coefficients. The elimination of $\D$ has negative signs, too. So the proof does not produce a bijection between the two classes.
+
+\section{Where the equality stops}\label{sec:limits}
+\subsection*{Positions of the right-to-left maxima} Theorem~\ref{main} records the values of the right-to-left maxima. With their positions added, the equality holds for $n\le4$ and fails for $n=5$. Take $S=\{3,5\}$, $R=\{4,5\}$, and let the right-to-left maxima $5$ and $4$ stand in positions $2$ and $5$. The value $3$ has to be followed by a smaller one, so it stands in position $3$. This leaves
+\[
+ 15324\quad\text{and}\quad 25314 .
+\]
+Both avoid $3124$. But $25314$ contains $2314$, and $15324$ does not. So the numbers are $1$ for $2314$ and $2$ for $3124$.
+
+\subsection*{Non-square boards} Let $h_1\ge h_2\ge\dots\ge h_n$ be the column heights of a Ferrers board with $h_1=n$, and consider the permutations with $\pi_i\le h_i$ for all $i$. As usual, a pattern counts as contained only if the rectangle spanned by its occurrence fits into the board. For $2314$ and $3124$ this is automatic, since the last entry of the pattern is also the largest. Theorem~\ref{main} is the case of the square board, $h_i=n$. It does not extend to all boards. The only example with $n\le5$ has $n=5$ and column heights
+\[
+ (5,5,4,4,4),
+\]
+which only says that $5$ stands in position $1$ or $2$. With descent-top set $\{3,5\}$ there are $6$ permutations that avoid $2314$ and $7$ that avoid $3124$:
+\begin{center}
+\smallskip
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+avoid $2314$ & $15324$ & $45132$ & $45231$ & $45312$ & $51324$ & $53124$ & \\
+avoid $3124$ & $15324$ & $45132$ & $45231$ & $45312$ & $51324$ & $25314$ & $52314$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\end{center}
+Among the $196$ boards with $n\le6$ on which a permutation can be placed, $13$ give different distributions of the descent-top set. None of these $13$ is square, in agreement with Theorem~\ref{main}.
+
+So the use of Ferrers shapes in Section~\ref{sec:fill} must not be read as a statement about these two patterns on Ferrers boards. There the rows are the right-to-left maxima of an ordinary permutation, a row may contain several $1$'s, and the forbidden words have three letters. The condition $\pi_i\le h_i$ of a board concerns positions, and the proof loses the positions in three places. The slots have no recorded sizes. Replacing $\D$ by $\A\B-\Id-\B$ changes the number of values. And Proposition~\ref{plusminus} needs the sum over all row sums, which determine where the right-to-left maxima stand.
+
+\section{The patterns of length four}\label{sec:class}
+\subsection*{Descent-top sets} Table~\ref{tab:tops} lists what is needed for Corollary~\ref{burstein}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.36\textwidth}>{\raggedright\arraybackslash}p{.38\textwidth}@{}}
+\toprule
+Patterns & Source & Status\\
+\midrule
+$1243$, $3412$ & Zhang and Zhao \cite[Thm.~1.3]{ZZ} & preprint; statement read, proof not checked\\
+$1423$, $2413$ & Zhou, Zang and Yan \cite{ZZY} & journal article, not read; cited as restated in \cite[Thm.~18]{Burstein}\\
+$2143$, $3421$ & Dong, Liu and Zhao \cite[Thm.~1.1]{DLZ}; Zhang and Zhao \cite[Thm.~1.2]{ZZ} & two preprints; proofs not checked\\
+$2314$, $3124$ & Corollary~\ref{tops} & proved here\\
+$2431$, $3241$ & Corollary~\ref{second} & proved here\\
+$3142$, $3241$, $4132$ & Zhou, Zang and Yan \cite{ZZY} & journal article, not read; cited as restated in \cite[Thm.~18]{Burstein}\\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\caption{The equivalences behind Corollary~\ref{burstein}.}\label{tab:tops}
+\end{table}
+
+\begin{proof}[Proof of Corollary~\ref{burstein}, given the cited results]
+The last two rows of the table have the pattern $3241$ in common, so they give the class with four elements. The other classes are single rows. It remains to see that there are no further equivalences. For each pattern we counted the avoiders of length $n\le8$ by their descent-top sets, with exact integers and two separately written programs. The results take exactly $17$ different values. The patterns with equal values are those in the five classes, and the other $12$ patterns are alone. Lengths up to seven do not suffice: they do not separate $4123$ from $1243$, or $1432$ from $4312$.
+\end{proof}
+
+The counts agree with the five classes for $n\le9$, so all rows of the table have also been tested numerically in this range.
+
+\begin{remark}\label{bottoms}
+A \emph{descent bottom} is a value $\pi_{i+1}$ with $\pi_i>\pi_{i+1}$. In the reverse-complement of $\pi$, which has the entry $n+1-\pi_{n+1-i}$ in position $i$, the descent $\pi_i>\pi_{i+1}$ becomes the descent $n+1-\pi_{i+1}>n+1-\pi_i$. So the descent tops of the reverse-complement are the numbers $n+1-v$ for the descent bottoms $v$ of $\pi$. Hence the classes for descent-bottom sets are the reverse-complements of those in Corollary~\ref{burstein}:
+\[
+ \{2134,3412\},\ \{2314,2413\},\ \{2143,4312\},\ \{1342,1423\},\ \{3142,3241,4132,4213\}.
+\]
+This version for descent bottoms is Burstein's Conjecture 12, so it follows under the same conditions. We confirmed the list by a direct count for $n\le9$.
+\end{remark}
+
+\subsection*{The number of descents} The reverse-complement of a permutation has the same number of descents. Reversal changes the number of descents from $d$ to $n-1-d$ for $n\ge1$. Both operations map the avoiders of a pattern to the avoiders of the transformed pattern. So they map $\des$-equivalent patterns to $\des$-equivalent patterns, and each pattern is $\des$-equivalent to its reverse-complement. Table~\ref{tab:links} lists the other links. The choice of these links is Hroskopf's \cite[p.~28]{Hroskopf}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Patterns & Equal distribution of & Source & Status\\
+\midrule
+$1423$, $2413$, $2314$ & descent set & Bloom \cite[Thm.~2.1, Cor.~2.1]{Bloom} & used, not re-proved\\
+$1243$, $2341$ & descent set & Yan, Ge and Zhang \cite[Thm.~1.3]{YGZ} & used, not re-proved\\
+$1432$, $2143$ & number of descents & Hroskopf \cite[Thm.~10]{Hroskopf} & used; separate check below\\
+$2314$, $3124$ & number of descents & Corollary~\ref{tops} & proved here\\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\caption{The links behind Corollary~\ref{classes}. The descent set is the set of positions $i$ with $\pi_i>\pi_{i+1}$.}\label{tab:links}
+\end{table}
+
+\begin{proof}[Proof of Corollary~\ref{classes}, given the cited theorems]
+Bloom's results and Corollary~\ref{tops} give the equivalence of $1423$, $2413$, $2314$ and $3124$. The reverse-complement of $3124$ is $1342$. This is the third class in the corollary, and its reversal is the fourth.
+The theorem of Yan, Ge and Zhang gives the equivalence of $1243$ and $2341$. Their reverse-complements are $2134$ and $4123$. Reversing Hroskopf's equivalence of $1432$ and $2143$ gives that of $2341$ and $3412$. This is the second class, and its reversal is the first.
+
+It remains to see that the eight classes are different. Again we counted exactly, with two separately written programs. The distributions of the number of descents through length seven take exactly eight different values, and the patterns with equal values are those in the corollary. Through length six there are only six different values.
+\end{proof}
+
+\subsection*{Hroskopf's Theorem 10} The thesis proves by a bijection that $1432$ and $2143$ are $\des$-equivalent. Order the occurrences of both patterns in $\pi$ by their four values, sorted increasingly and compared lexicographically. Let $\mathcal C$ be the set of permutations in which each occurrence of $2143$ is above each occurrence of $1432$. One step $\varphi$ takes the lowest occurrence of $2143$ and rearranges its four values, on the same positions, into the pattern $1432$. The opposite step $\psi$ takes the highest occurrence of $1432$ and makes it $2143$.
+
+The proof in the thesis is a long case analysis. Martin Klazar's report on the thesis \cite{Klazar} asks about one sentence on p.~23. There $(i,j,k,p)$ are the positions of the highest $1432$, with values $a<b<c<d$, and another occurrence at $(i',j',k',p')$ with smallest values $a'<b'$ is considered. In the subcase in question $a<a'<b'<b$ and $j<i'<k<p<p'$. The thesis states that $(j,k,p,p')$ is then an occurrence of $1432$. As printed this is wrong, as Klazar noticed: these positions carry $d,c,b,b'$, which is the pattern $4321$.
+The conclusion can be repaired. The positions $(i',k,p,p')$ carry $a',c,b,b'$. This is an occurrence of $1432$ with smallest value $a'>a$, so it is above the highest one, a contradiction. The theorem stands. We also checked it in a second way, which does not use the case analysis.
+
+\begin{proposition}[computer-assisted check of {\cite[Theorem 10]{Hroskopf}}]\label{thm10}
+For all $n$ and $d$, equally many permutations of length $n$ with $d$ descents avoid $1432$ and avoid $2143$.
+\end{proposition}
+\begin{proof}
+Let $\pi\in\mathcal C$ contain $2143$, let $t$ be the sorted value tuple of its lowest occurrence, let $j$ be the second of the four positions, and let $\rho=\varphi(\pi)$. We claim:
+\begin{enumerate}
+\item[(i)] $\rho\in\mathcal C$, and the new occurrence of $1432$ is the highest one in $\rho$;
+\item[(ii)] among the comparisons of neighbouring entries exactly those at the positions $(j-1,j)$ and $(j,j+1)$ change, and exactly one of the two is a descent, before the step and after it.
+\end{enumerate}
+Suppose that (i) fails. Then $\rho$ has an occurrence of $1432$ above $t$ or an occurrence of $2143$ below $t$. It uses at least one of the four selected positions, since otherwise it would be present in $\pi$, against the choice of $t$ or against $\pi\in\mathcal C$. Restrict $\pi$ to the positions of the two occurrences, at most seven, and keep only the relative order. Restriction preserves membership in $\mathcal C$, the comparison of occurrences and the choice of the lowest one, and it commutes with the step. So (i) fails for a permutation of length at most seven.
+For (ii), keep the four selected positions and the neighbours of $j$, at most six positions, to see the comparisons at $j$. If another comparison changed, keep the four positions and the two positions of this comparison. In both cases a failure would survive in a permutation of length at most six. The corresponding statements for $\psi$ reduce in the same way.
+
+A program checked both statements in both directions for all permutations in $\mathcal C$ of length four to seven that contain the pattern to be replaced. So $\varphi$ and $\psi$ are inverse to each other between the members of $\mathcal C$ that contain $2143$ and those that contain $1432$, and they preserve the number of descents. When $\varphi$ is repeated, $t$ increases strictly, so the process ends in a permutation that avoids $2143$. When $\psi$ is repeated, the tuple decreases strictly, and the process ends in a permutation that avoids $1432$. All avoiders of either pattern are in $\mathcal C$. So repeating $\varphi$ is a bijection from the avoiders of
+$1432$ to those of $2143$.
+\end{proof}
+
+\section{How it was checked}\label{sec:check}
+The proofs of Theorem~\ref{main} and of Corollaries \ref{tops} and \ref{second} are by hand and use no computation. Corollaries \ref{burstein} and \ref{classes} rest on the cited results and on the computations described in Section~\ref{sec:class}. Nothing has been checked in Lean or another proof assistant, and no human expert has reviewed the paper.
+
+An independent AI referee checked the notes from which this paper was written. It derived every step of the proof of Theorem~\ref{main} and of the deduction of Corollary~\ref{classes} again, and tested the steps with its own programs, written before it opened ours. It found no error. It asked for the changes that are made here: a proof of Proposition~\ref{gkz} in place of a citation, the words ``of length $n$'' in Theorem~\ref{main}, the examples in Section~\ref{sec:limits}, Lemma~\ref{scan} as a separate lemma, and clearer wording in Sections \ref{sec:slots} and \ref{sec:class}. It has not read the present text. Corollaries \ref{second} and \ref{burstein} and Remark~\ref{bottoms} were
+added after its report.
+
+The programs are in the repository. They are no part of the proof of Theorem~\ref{main}. The referee's programs gave the following results.
+\begin{itemize}
+\item Theorem~\ref{main} for all $n\le13$, for each pair $(S,R)$ separately. For $n=13$ there are $144\,640\,291$ avoiders of each pattern.
+\item The rules for slots: agreement with direct counting for all codes of length at most $9$, and Proposition~\ref{slotid} on all states that can be reached in $12$ steps ($46\,369$ states for $2314$ and $16\,212$ for $3124$).
+\item Proposition~\ref{fill} and the equalities $N_+=N_-=N_*$ for all $8191$ words $u$ of length at most $12$, with fixed row sums for the second one, and Proposition~\ref{rules} for $2983$ pairs of a state and a number $k$ in each case.
+\item The operator identities of Sections \ref{sec:phi} and \ref{sec:psi} on all $256$ words of length at most $8$ in $\W$, up to length $11$ of the output, and equal values of \eqref{count} in the three cases for all $u$ of length at most $20$.
+\item The boards of Section~\ref{sec:limits}, the partition in Corollary~\ref{classes} for $n\le8$, statements (i) and (ii) of Proposition~\ref{thm10} for $n\le8$, and the equalities of Bloom and of Yan, Ge and Zhang for $n\le8$.
+\end{itemize}
+Our own programs compare Theorem~\ref{main} for $n\le8$ with the transfer rules, and they check Corollary~\ref{second} with both sets, formula \eqref{asc}, the partition in Corollary~\ref{burstein} and the list in Remark~\ref{bottoms} for $n\le9$, the finite parts of the proofs of Corollary~\ref{classes} and Proposition~\ref{thm10}, and all examples in this paper.
+
+\section{Earlier work and what the searches found}\label{sec:prior}
+\subsection*{The questions} Burstein \cite{Burstein} posed the classification by descent-top sets as Conjecture 11 and reports a check of it through length $10$. An earlier note \cite[Section 4.2]{Dagstuhl} states the problem, too. Hroskopf's thesis \cite{Hroskopf}, public since 22 December 2026, asks for the number of descents in its Conjecture 29 and reduces it to the pair $2314$, $3124$.
+
+\subsection*{Parts of Theorem~\ref{main} that follow from earlier work}
+\begin{itemize}
+\item \emph{Sets $S$ without the maximum.} If $n\notin S$, the last entry is $n$. Removing it turns the avoiders of $2314$ and $3124$ into those of $231$ and $312$ and does not change $S$. So Theorems 1 and 3 of \cite{Burstein} give Corollary~\ref{tops} for all these sets, and Theorem~\ref{main} for $R=\{n\}$.
+\item \emph{One descent.} For both patterns the number of avoiders with exactly one descent is $\binom n2+\binom n3$, by Theorem 3.3 of Gil and Tomasko \cite{GT}.
+\item \emph{Right-to-left maxima alone.} Without the descent tops, equality for each $R$ follows from the classical argument with Ferrers shapes. See Stankova and West \cite{SW}, and Theorems 1 and 3 of Baxter \cite{Baxter}.
+\end{itemize}
+
+\subsection*{Neighbouring results} The papers that settle the other cases of the two classifications are listed in Tables \ref{tab:tops} and \ref{tab:links}. Zhang and Zhao quote the pair $2314$, $3124$ as part of the conjecture. Most of the results listed give more than descent tops. Yang and Zhao \cite{YZ} refine other equivalences by descent sets, among them $1243$ with $2341$.
+Castronuovo \cite{Castronuovo} classifies the patterns of length four by the number of descents on \emph{involutions}, and there $2314$ and $3124$ are in one class. On involutions this is immediate, because the two patterns are inverse to each other and an involution avoids both or neither. For all permutations this argument is not available, since taking inverses can change the number of descents.
+Guo, Krattenthaler and Zhang \cite{GKZ} are the source of the idea behind Proposition~\ref{gkz}, as said there.
+
+A public web page \cite{Davis} disproves Burstein's Conjectures 16 and 17. It concerns descent tops on non-square Ferrers boards, separates $2314$ and $3124$ there, and excludes ordinary permutations from its conclusion. There is no conflict with Theorem~\ref{main}. Section~\ref{sec:limits} shows a failure of the same kind with our definitions.
+
+\subsection*{What was read} The proof notes and the referee used the text of Hroskopf's thesis and of the papers of Bloom and of Zhang and Zhao. For the notes, only the statements of Burstein's Conjecture 11, of Theorem 12 in \cite{GKZ} and of Theorem 1.3 in \cite{YGZ} were looked up, and the referee had none of these three papers. A separate AI session that searched for earlier work consulted the statements that we cite from \cite{Burstein}, \cite{Dagstuhl}, \cite{DLZ}, \cite{GT}, \cite{Baxter}, \cite{Castronuovo}, \cite{YZ} and \cite{Davis}. The referee saw none of these. The article
+\cite{ZZY} was not accessible to any of us, and we know its results only through \cite{Burstein} and \cite{ZZ}. We cite \cite{SW} through \cite{Hroskopf} and that search. We did not check the proofs in any cited paper, except as described in Section~\ref{sec:class} for Hroskopf's Theorem 10.
+
+\subsection*{Searches} Three searches on 22 December 2026, one for the notes and two by separate AI sessions, covered arXiv, DataCite, Zenodo, zbMATH Open, OEIS, Semantic Scholar, and public lists of open problems and of AI-assisted results. They found no proof of Theorem~\ref{main}, of either statement in Corollary~\ref{tops} for all $n$ and all $S$ or $d$, or of the link between $2431$ and the other patterns of its class in Corollary~\ref{burstein}. This is the reason why we speak of missing cases in the abstract. The searches have limits. Queries for citing works were rate-limited, and work that is not indexed, or that mentions the subject only inside the text, can be missed. That nothing was found does not prove priority.
+
+\section{What stays open}\label{sec:open}
+\begin{itemize}
+\item \emph{A checked proof of the whole of Burstein's Conjecture 11.} Corollary~\ref{burstein} is only as reliable as the results in Table~\ref{tab:tops}. For two of the five classes they are in preprints from October 2026.
+\item \emph{Hroskopf's Conjecture 30.} It states that $231\oplus\tau$ and $312\oplus\tau$ are $\des$-equivalent for every permutation $\tau$, where $\oplus$ places $\tau$ above and to the right. Corollary~\ref{tops} is the case $\tau=1$. In Lemma~\ref{cond} we use that the last entry of the pattern can be replaced by the rightmost entry read. This does not carry over to longer $\tau$ as it stands.
+\item \emph{An explicit bijection} between the avoiders of $2314$ and of $3124$ that preserves both sets. The proof here only shows that the numbers are equal.
+\end{itemize}
+
+\subsection*{Use of AI} The target was found, and the proofs, programs and text were written, by AI systems (OpenAI's GPT-6.3 Astra and Anthropic's Claude models) under the direction of the author, who takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Baxter} A. M. Baxter, \emph{Shape-Wilf-equivalences for vincular patterns}, arXiv:1201.4767v3.
+\bibitem{Bloom} J. Bloom, \emph{A refinement of Wilf-equivalence for patterns of length 4}, J. Combin. Theory Ser. A \textbf{124} (2014), 166--177, arXiv:1305.6616.
+\bibitem{Burstein} A. Burstein, \emph{Distribution of sets of descent tops and descent bottoms on restricted permutations}, Discrete Math. Theor. Comput. Sci. \textbf{26}:1 (2025), Article 8, \href{https://doi.org/10.46298/dmtcs.12636}{doi:10.46298/dmtcs.12636}, arXiv:2306.08065.
+\bibitem{Castronuovo} N. Castronuovo, \emph{Joint statistics on vexillary involutions and des-Wilf classification of involutions avoiding a pattern of length four}, arXiv:2611.30791v2, 2026, Section 10.
+\bibitem{Dagstuhl} \emph{Dagstuhl Reports} \textbf{13}, issue 3 (2023), report on Seminar 23121, Section 4.2, \url{https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume13/issue03/23121/html/DagRep.13.3.49/DagRep.13.3.49.html}.
+\bibitem{Davis} Davis, web page with a counterexample to Conjectures 16 and 17 of \cite{Burstein}, \url{https://itsdavis.com/solved-conjectures/results/burstein-descent-top-shape-wilf/proof/}, consulted December 2026.
+\bibitem{DLZ} Y. Dong, L. L. Liu, T. Zhao, \emph{Descent tops and pinnacles on 2143- and 3421-avoiding permutations}, arXiv:2610.01077, 2026.
+\bibitem{GT} J. B. Gil, J. A. Tomasko, \emph{Restricted Grassmannian permutations}, arXiv:2112.03338v2.
+\bibitem{GKZ} T. Guo, C. Krattenthaler, Y. Zhang, \emph{On (shape-)Wilf-equivalence for words}, Adv. in Appl. Math. (2018), \href{https://doi.org/10.1016/j.aam.2018.05.006}{doi:10.1016/j.aam.2018.05.006}, arXiv:1802.09856.
+\bibitem{Hroskopf} O. Hroskopf, \emph{Hereditary permutation classes with equidistributed statistics}, Bachelor's thesis, Charles University, Prague, 2026, \url{https://hdl.handle.net/20.500.11956/213336}.
+\bibitem{Klazar} M. Klazar, \emph{Opponent's report on} \cite{Hroskopf}, 1 September 2026, published with the thesis.
+\bibitem{SW} Z. Stankova, J. West, \emph{A new class of Wilf-equivalent permutations}, J. Algebraic Combin. \textbf{15} (2002), 271--290.
+\bibitem{YGZ} S. H. F. Yan, H. Ge, Y. Zhang, \emph{On a refinement of Wilf-equivalence for permutations}, Electron. J. Combin. \textbf{22}(1) (2015), \#P1.20, arXiv:1410.2933.
+\bibitem{YZ} Z. Yang, F. Zhao, \emph{Descent-set refinements of two major-index conjectures}, arXiv:2612.10924, 2026.
+\bibitem{ZZ} Z.-R. Zhang, H. Zhao, \emph{Two refined Wilf-equivalences for patterns of length 4 and a conjecture on Dumont permutations of the first kind}, arXiv:2610.30975, 2026.
+\bibitem{ZZY} R. D. P. Zhou, Y. Zang, S. H. F. Yan, \emph{Further refinements of Wilf-equivalence for patterns of length 4}, J. Combin. Theory Ser. A \textbf{204} (2024), 105863.
+\end{thebibliography}
+\end{document}

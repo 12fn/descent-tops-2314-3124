@@ -1,0 +1,4 @@
+fillings: slot counts and the three equalities on 8191 words up to length 12 ok; words where fixed-row-sum inc/dec differ: 595
+forest codes M- (state,k) pairs 2983 ok
+forest codes M+ (state,k) pairs 2983 ok
+forest codes M* (state,k) pairs 2983 ok

@@ -1,0 +1,8 @@
+n<= 1 partition classes 1 equals Conj 29: False | replacement checks 0 | des-set 1243=2341 True 1423=2413=2314 True
+n<= 2 partition classes 1 equals Conj 29: False | replacement checks 0 | des-set 1243=2341 True 1423=2413=2314 True
+n<= 3 partition classes 1 equals Conj 29: False | replacement checks 0 | des-set 1243=2341 True 1423=2413=2314 True
+n<= 4 partition classes 4 equals Conj 29: False | replacement checks 2 | des-set 1243=2341 True 1423=2413=2314 True
+n<= 5 partition classes 4 equals Conj 29: False | replacement checks 30 | des-set 1243=2341 True 1423=2413=2314 True
+n<= 6 partition classes 6 equals Conj 29: False | replacement checks 314 | des-set 1243=2341 True 1423=2413=2314 True
+n<= 7 partition classes 8 equals Conj 29: True | replacement checks 2878 | des-set 1243=2341 True 1423=2413=2314 True
+n<= 8 partition classes 8 equals Conj 29: True | replacement checks 24840 | des-set 1243=2341 True 1423=2413=2314 True

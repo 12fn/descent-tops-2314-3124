@@ -1,0 +1,7 @@
+check/classes
+check/referee/joint
+check/referee/sequences
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out

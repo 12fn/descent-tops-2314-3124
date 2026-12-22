@@ -1,0 +1,56 @@
+NE n 1 containment on board = containment of the permutation: True
+NE n 2 containment on board = containment of the permutation: True
+NE n 3 containment on board = containment of the permutation: True
+NE n 4 containment on board = containment of the permutation: True
+NE n 5 containment on board = containment of the permutation: True
+NE n 6 containment on board = containment of the permutation: True
+   NE count | boards 196 differ: square 0 nonsquare 0 | first nonsquare None | first square None
+   NE plain des | boards 196 differ: square 0 nonsquare 13 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', 1, 5, 4) | first square None
+   NE plain tops | boards 196 differ: square 0 nonsquare 13 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', (3, 5), 6, 7) | first square None
+   NE plain tops+R | boards 196 differ: square 0 nonsquare 13 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', ((3, 5), (5, 4)), 3, 4) | first square None
+   NE fit des | boards 196 differ: square 0 nonsquare 21 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', 0, 4, 3) | first square None
+   NE fit tops | boards 196 differ: square 0 nonsquare 21 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', (), 4, 3) | first square None
+   NE fit tops+R | boards 196 differ: square 0 nonsquare 21 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', ((), (5, 4)), 3, 2) | first square None
+   NE plain tops+R+positions of R | boards 196 differ: square 2 nonsquare 32 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', ((3, 5), (5, 4), (1, 4)), 1, 2) | first square (5, (5, 5, 5, 5, 5), 'at', ((3, 5), (5, 4), (1, 4)), 1, 2)
+NW n 1 containment on board = containment of the permutation: True
+NW n 2 containment on board = containment of the permutation: True
+NW n 3 containment on board = containment of the permutation: True
+NW n 4 containment on board = containment of the permutation: False
+NW n 5 containment on board = containment of the permutation: False
+NW n 6 containment on board = containment of the permutation: False
+   NW count | boards 196 differ: square 0 nonsquare 4 | first nonsquare (6, (6, 6, 6, 6, 4, 4), 'at', 0, 264, 265) | first square None
+   NW plain des | boards 196 differ: square 0 nonsquare 27 | first nonsquare (5, (5, 5, 5, 4, 4), 'at', 1, 19, 20) | first square None
+   NW plain tops | boards 196 differ: square 0 nonsquare 27 | first nonsquare (5, (5, 5, 5, 4, 4), 'at', (3, 5), 8, 7) | first square None
+   NW plain tops+R | boards 196 differ: square 0 nonsquare 27 | first nonsquare (5, (5, 5, 5, 4, 4), 'at', ((3, 5), (5, 4)), 4, 3) | first square None
+   NW fit des | boards 196 differ: square 0 nonsquare 27 | first nonsquare (5, (5, 5, 5, 4, 4), 'at', 1, 19, 20) | first square None
+   NW fit tops | boards 196 differ: square 0 nonsquare 27 | first nonsquare (5, (5, 5, 5, 4, 4), 'at', (3, 5), 8, 7) | first square None
+   NW fit tops+R | boards 196 differ: square 0 nonsquare 27 | first nonsquare (5, (5, 5, 5, 4, 4), 'at', ((3, 5), (5, 4)), 4, 3) | first square None
+   NW plain tops+R+positions of R | boards 196 differ: square 2 nonsquare 29 | first nonsquare (5, (5, 5, 5, 4, 4), 'at', ((3, 5), (5, 4), (2, 4)), 2, 1) | first square (5, (5, 5, 5, 5, 5), 'at', ((3, 5), (5, 4), (1, 4)), 1, 2)
+SE n 1 containment on board = containment of the permutation: True
+SE n 2 containment on board = containment of the permutation: True
+SE n 3 containment on board = containment of the permutation: True
+SE n 4 containment on board = containment of the permutation: False
+SE n 5 containment on board = containment of the permutation: False
+SE n 6 containment on board = containment of the permutation: False
+   SE count | boards 196 differ: square 0 nonsquare 4 | first nonsquare (6, (6, 6, 6, 6, 4, 4), 'at', 0, 265, 264) | first square None
+   SE plain des | boards 196 differ: square 0 nonsquare 17 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', 1, 14, 13) | first square None
+   SE plain tops | boards 196 differ: square 0 nonsquare 23 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', (3, 4), 2, 3) | first square None
+   SE plain tops+R | boards 196 differ: square 0 nonsquare 23 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', ((3, 4), (5,)), 2, 3) | first square None
+   SE fit des | boards 196 differ: square 0 nonsquare 17 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', 1, 14, 13) | first square None
+   SE fit tops | boards 196 differ: square 0 nonsquare 23 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', (3, 4), 2, 3) | first square None
+   SE fit tops+R | boards 196 differ: square 0 nonsquare 23 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', ((3, 4), (5,)), 2, 3) | first square None
+   SE plain tops+R+positions of R | boards 196 differ: square 2 nonsquare 26 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', ((3, 4), (5,), (4,)), 2, 3) | first square (5, (5, 5, 5, 5, 5), 'at', ((3, 5), (5, 4), (1, 4)), 1, 2)
+SW n 1 containment on board = containment of the permutation: True
+SW n 2 containment on board = containment of the permutation: True
+SW n 3 containment on board = containment of the permutation: True
+SW n 4 containment on board = containment of the permutation: False
+SW n 5 containment on board = containment of the permutation: False
+SW n 6 containment on board = containment of the permutation: False
+   SW count | boards 196 differ: square 0 nonsquare 0 | first nonsquare None | first square None
+   SW plain des | boards 196 differ: square 0 nonsquare 26 | first nonsquare (5, (5, 5, 5, 4, 4), 'at', 1, 10, 11) | first square None
+   SW plain tops | boards 196 differ: square 0 nonsquare 34 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', (2, 4), 0, 1) | first square None
+   SW plain tops+R | boards 196 differ: square 0 nonsquare 34 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', ((2, 4), (5,)), 0, 1) | first square None
+   SW fit des | boards 196 differ: square 0 nonsquare 27 | first nonsquare (5, (5, 5, 5, 4, 4), 'at', 0, 5, 6) | first square None
+   SW fit tops | boards 196 differ: square 0 nonsquare 27 | first nonsquare (5, (5, 5, 5, 4, 4), 'at', (), 5, 6) | first square None
+   SW fit tops+R | boards 196 differ: square 0 nonsquare 27 | first nonsquare (5, (5, 5, 5, 4, 4), 'at', ((), (5,)), 2, 3) | first square None
+   SW plain tops+R+positions of R | boards 196 differ: square 2 nonsquare 37 | first nonsquare (5, (5, 5, 4, 4, 4), 'at', ((2, 4), (5,), (4,)), 0, 1) | first square (5, (5, 5, 5, 5, 5), 'at', ((3, 5), (5, 4), (1, 4)), 1, 2)

@@ -1,0 +1,11 @@
+states vs brute n 0 codes 1 ok
+states vs brute n 1 codes 3 ok
+states vs brute n 2 codes 9 ok
+states vs brute n 3 codes 27 ok
+states vs brute n 4 codes 81 ok
+states vs brute n 5 codes 243 ok
+states vs brute n 6 codes 729 ok
+states vs brute n 7 codes 2187 ok
+states vs brute n 8 codes 6561 ok
+slot identity model 0 states 2585 depth 9 ok
+slot identity model 1 states 1429 depth 9 ok

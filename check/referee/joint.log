@@ -1,0 +1,12 @@
+n=0 count 1 1 distinct(S,R) 1 equal=1 direct_ok=1
+n=1 count 1 1 distinct(S,R) 1 equal=1 direct_ok=1
+n=2 count 2 2 distinct(S,R) 2 equal=1 direct_ok=1
+n=3 count 6 6 distinct(S,R) 5 equal=1 direct_ok=1
+n=4 count 23 23 distinct(S,R) 14 equal=1 direct_ok=1
+n=5 count 103 103 distinct(S,R) 41 equal=1 direct_ok=1
+n=6 count 512 512 distinct(S,R) 122 equal=1 direct_ok=1
+n=7 count 2740 2740 distinct(S,R) 365 equal=1 direct_ok=1
+n=8 count 15485 15485 distinct(S,R) 1094 equal=1 direct_ok=1
+n=9 count 91245 91245 distinct(S,R) 3281 equal=1 direct_ok=1
+n=10 count 555662 555662 distinct(S,R) 9842 equal=1 direct_ok=1 (n/a)
+n=11 count 3475090 3475090 distinct(S,R) 29525 equal=1 direct_ok=1 (n/a)
