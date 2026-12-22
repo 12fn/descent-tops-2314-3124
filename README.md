@@ -112,7 +112,7 @@ This needs Python 3.10 or later and a C++20 compiler, and no packages. The proof
 
 ## Use of AI
 
-The target was found, and the proofs, programs and text were written, by AI systems (OpenAI's GPT-6.3 Astra and Anthropic's Claude models) under the direction of Finnegan Norris, who takes responsibility for the content.
+The target was found, and the proofs, programs and text were written, by AI systems (OpenAI's GPT-6.3 Astra and Anthropic's Claude models) under the direction of Finnegan Norris.
 
 ## Cite
 
